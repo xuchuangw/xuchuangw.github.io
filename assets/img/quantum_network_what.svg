@@ -10,7 +10,7 @@
 
   <!-- Title -->
   <text x="400" y="36" fill="#0f172a" font-size="20" text-anchor="middle" font-weight="700">A quantum network shares entanglement between distant nodes</text>
-  <text x="400" y="58" fill="#64748b" font-size="13" text-anchor="middle">Each link distributes an entangled pair (an EPR pair); end nodes consume them to teleport qubits, generate keys, or sense in concert.</text>
+  <text x="400" y="58" fill="#64748b" font-size="13" text-anchor="middle">End nodes can use shared pairs for teleportation, key generation, or joint measurements.</text>
 
   <!-- Entanglement links (solid, gentle curves) -->
   <path d="M170,170 Q285,130 400,170" stroke="#4338ca" stroke-width="2.5" fill="none"/>

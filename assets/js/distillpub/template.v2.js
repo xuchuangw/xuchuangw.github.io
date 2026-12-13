@@ -850,6 +850,9 @@ ${math}
       }
       return template.replace("${F}", firsts).replace("${L}", last).replace("${I}", initials).trim(); // in case one of first or last was empty
     });
+    if (names[names.length - 1].trim() === "others") {
+      return name_strings.slice(0, -1).join(sep) + " et al.";
+    }
     if (names.length > 1) {
       var str = name_strings.slice(0, names.length - 1).join(sep);
       str += (finalSep || sep) + name_strings[names.length - 1];
@@ -867,7 +870,7 @@ ${math}
       cite += ", Vol " + ent.volume + issue;
     }
     if ("pages" in ent) {
-      cite += ", pp. " + ent.pages;
+      cite += ", " + ent.pages.replace(/--/g, "–");
     }
     if (cite != "") cite += ". ";
     if ("publisher" in ent) {
@@ -878,24 +881,10 @@ ${math}
   }
 
   function link_string(ent) {
-    if ("url" in ent) {
-      var url = ent.url;
-      var arxiv_match = /arxiv\.org\/abs\/([0-9\.]*)/.exec(url);
-      if (arxiv_match != null) {
-        url = `http://arxiv.org/pdf/${arxiv_match[1]}.pdf`;
-      }
-
-      if (url.slice(-4) == ".pdf") {
-        var label = "PDF";
-      } else if (url.slice(-5) == ".html") {
-        var label = "HTML";
-      }
-      return ` &ensp;<a href="${url}">[${label || "link"}]</a>`;
-    } /* else if ("doi" in ent){
-      return ` &ensp;<a href="https://doi.org/${ent.doi}" >[DOI]</a>`;
-    }*/ else {
-      return "";
-    }
+    if (!ent.url || ent.url === "https://doi.org/" + ent.doi) return "";
+    // Keep the abstract and version history available, including older subject-prefixed arXiv IDs.
+    const label = ent.url.includes("arxiv.org/abs/") ? "arXiv" : ent.url.endsWith(".pdf") ? "PDF" : "link";
+    return ' &ensp;<a href="' + ent.url + '">[' + label + ']</a>';
   }
   function doi_string(ent, new_line) {
     if ("doi" in ent) {
@@ -950,7 +939,7 @@ ${math}
       cite += link_string(ent);
       cite += "<br>";
 
-      var a_str = author_string(ent, "${I} ${L}", ", ") + ".";
+      var a_str = author_string(ent, "${I} ${L}", ", ").replace(/\.?$/, ".");
       var v_str = venue_string(ent).trim() + " " + ent.year + ". " + doi_string(ent, true);
 
       if ((a_str + v_str).length < Math.min(40, ent.title.length)) {
@@ -1952,6 +1941,7 @@ d-appendix > distill-appendix {
 
   function normalizeTag(string) {
     return string
+      .replace(/\\%/g, "%")
       .replace(/[\t\n ]+/g, " ")
       .replace(/{\\["^`.'acu~Hvs]( )?([a-zA-Z])}/g, (full, x, char) => char)
       .replace(/{\\([a-zA-Z])}/g, (full, char) => char);

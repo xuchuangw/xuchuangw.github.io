@@ -1,7 +1,7 @@
 ---
 layout: distill
-title: "Superconducting qubits: the circuit that fakes an atom"
-description: "Cool a printed-circuit chip colder than deep space and it starts impersonating an atom. Here is how that fake atom became quantum computing's fastest, most milestone-heavy front-runner, and what it still cannot do."
+title: "Superconducting qubits and the problem of the third level"
+description: "How a Josephson junction makes a transmon controllable, why fast pulses can cause leakage, and how that leakage affects error correction."
 date: 2026-06-30
 tags: quantum superconducting transmon
 categories: physical-layer
@@ -11,9 +11,12 @@ bibliography: quantum_computing_101.bib
 authors:
   - name: Xuchuang Wang
     url: "/"
-version: "1.1"
-last_updated: 2026-07-01
+version: "1.2"
+last_updated: 2026-12-13
 changelog:
+  - version: "1.2"
+    date: 2026-12-13
+    note: "Revised the transmon derivation and added logical operations and time-correlated leakage studies on superconducting processors."
   - version: "1.1"
     date: 2026-07-01
     note: "Three-round editorial and fact-check revision: deeper mechanisms and figures, tightened prose, and primary-source verification of every quantitative claim."
@@ -21,29 +24,30 @@ changelog:
     date: 2026-06-30
     note: "Initial publication."
 toc:
-  - name: What a superconducting qubit is
-  - name: How it is built and controlled
-  - name: Why it is a front-runner
-  - name: The honest costs
-  - name: State of the art
-  - name: Where it sits
+  - name: "Why an oscillator needs a junction"
+  - name: "Designing a transmon"
+  - name: "Driving and measuring the circuit"
+  - name: "Three different ways to lose information"
+  - name: "What larger processors have demonstrated"
+  - name: "Connecting two chips"
 ---
 
 *Part of the [How to Build a Quantum Computer](/blog/2026/how-to-build-a-quantum-computer/) series.*
 
-Most qubit platforms spend enormous effort trying to *catch* a real atom, trapping it with lasers, levitating it in a vacuum, holding their breath so it does not drift away. Superconducting qubits do the opposite. They build the atom. You pattern a small circuit onto a wafer with the same lithography that prints classical processors, cool it to a whisker above absolute zero, and the circuit starts behaving like an atom: discrete energy levels, quantized transitions, the works. This is the route Google and IBM bet on, and it is the best-funded, most closely watched lane in the field. It is also faintly absurd, since one of humanity's most advanced computers runs on a *fake atom* far bigger than a real one. The joke is worth taking seriously, because the physics underneath it is elegant.
+A microwave engineer trying to build a qubit faces an awkward requirement. A resonator should respond strongly at the frequency that moves it from its ground state to its first excited state. Once it gets there, the same pulse should leave the next transition alone.
 
-## What a superconducting qubit is
+An ordinary linear resonator fails this test. A **transmon** solves it by adding a Josephson junction. The resulting circuit behaves enough like an atom that we can address individual transitions. Its higher levels still matter, especially when we repeat a gate thousands of times. <d-cite key="koch2007transmon,blais2021circuit"></d-cite>
 
-Start with the question every qubit platform has to answer: *what makes a good two-level system?* A real atom is a good qubit because its electrons can only occupy a few discrete energy levels. Pick the lowest two, call them $\vert 0\rangle$ and $\vert 1\rangle$, and you have somewhere to store a bit of quantum information. What a superconducting qubit must reproduce is that **discreteness** and, less obviously, an *uneven* spacing between the levels.
+## Why an oscillator needs a junction
 
-Here is why evenness is fatal. The simplest superconducting circuit that oscillates is an **LC resonator**: an inductor $L$ and a capacitor $C$ trading energy back and forth, like a mass on a spring. Quantize it and its Hamiltonian (its energy written as a quantum operator) is the textbook harmonic oscillator,
+An inductance $$L$$ and a capacitance $$C$$ exchange energy between a magnetic field and an electric field. Quantizing this circuit gives the harmonic oscillator spectrum
 
 $$
-H_{LC} = \frac{\hat Q^2}{2C} + \frac{\hat\Phi^2}{2L}, \qquad E_n = \hbar\omega\left(n+\tfrac{1}{2}\right), \quad \omega = \frac{1}{\sqrt{LC}} .
+E_n=\hbar\omega(n+1/2),\qquad
+\omega=1/\sqrt{LC}.
 $$
 
-The energy levels form a perfectly even ladder: every rung is separated by the same $\hbar\omega$. That sounds tidy, and it is exactly the problem. If you send in a microwave pulse tuned to drive $\vert 0\rangle\to\vert 1\rangle$, that same pulse is *equally* resonant with $\vert 1\rangle\to\vert 2\rangle$, $\vert 2\rangle\to\vert 3\rangle$, and on up the ladder, so trying to flip your bit instead drives the excitation upward, straight out of the computational subspace. A harmonic oscillator, for all its elegance, makes a hopeless qubit. You need a ladder whose rungs are *unequally* spaced, so that a pulse resonant with $0\to1$ is detuned from $1\to2$ and leaves the higher levels alone.
+The transition from level 0 to 1 has exactly the same frequency as the transition from 1 to 2. As a pulse moves amplitude into level 1, it can immediately drive some of it onward. A linear drive alone cannot isolate the first two levels by frequency. One can encode information in an oscillator in other ways, including by using superpositions of many levels and nonlinear control. Here we want a simpler two-level encoding. <d-cite key="blais2021circuit,putterman2025ocelot"></d-cite>
 
 <figure class="l-body" style="text-align:center; margin:1.5rem auto; max-width:720px;">
   <svg viewBox="0 0 720 360" role="img" aria-label="Two energy-level ladders side by side. The LC oscillator on the left has four evenly spaced levels labelled 0 to 3, with both the 0-to-1 and 1-to-2 gaps marked as equal h-bar omega. The transmon on the right has levels whose spacing shrinks with energy; the lowest two levels are highlighted as the qubit, the 0-to-1 gap is h-bar omega-01 and the smaller 1-to-2 gap is h-bar omega-01 minus the magnitude of alpha." style="width:100%; height:auto; font-family:sans-serif;">
@@ -83,46 +87,26 @@ The energy levels form a perfectly even ladder: every rung is separated by the s
     <text x="402" y="232" fill="#e0a106" font-size="12">&#x210F;&#x03C9;&#8320;&#8321;&#8722;|&#x03B1;|</text>
     <text x="540" y="345" fill="currentColor" font-size="15" text-anchor="middle" font-weight="600">Transmon &#8212; anharmonic</text>
   </svg>
-  <figcaption style="margin-top:.5rem;"><b>Figure 1.</b> A harmonic LC oscillator (left) has evenly spaced levels, so any pulse that drives $0\to1$ also drives $1\to2$ and leaks the state upward. The transmon (right) sits in a cosine potential whose rungs bunch together with energy: the $1\to2$ transition is detuned from $0\to1$ by the anharmonicity $\alpha$, isolating the lowest two levels (teal) as a clean qubit. (The shrinkage is exaggerated for visibility; a real transmon's anharmonicity is only a few percent of $\omega_{01}$.)</figcaption>
+  <figcaption style="margin-top:.5rem;"><b>Figure 1.</b> The linear oscillator has equal transition frequencies. In a transmon the spacing decreases with excitation, so a pulse targeting the lowest transition can avoid the next one. The difference is exaggerated for clarity.</figcaption>
 </figure>
 
-The other half of the picture is what is actually doing the oscillating. It is tempting to imagine one lonely electron sloshing around, but the truth is stranger and more wonderful. Below its critical temperature the metal becomes a **superconductor**, and its conduction electrons pair up into **Cooper pairs** that condense into a single coherent quantum state: billions of charge carriers described by *one* macroscopic wavefunction, marching in lockstep. The "atom" you have built is enormous, a collective quantum object the size of a circuit that behaves as if it were a single particle with discrete energy levels. The 2025 Nobel Prize in Physics went to John Clarke, Michel Devoret, and John Martinis for the 1980s experiments that established this, showing that a macroscopic electrical circuit can tunnel and occupy quantized energy levels like a single quantum object <d-cite key="clarke2025nobel"></d-cite>. So before your circuit computes anything, it has already earned a certificate: it is measurably quantum. Congratulations to your circuit.
-
-## How it is built and controlled
-
-The component that turns a boring LC resonator into a usable artificial atom is the **Josephson junction**: two superconductors separated by an insulating barrier a couple of nanometers thick. Cooper pairs tunnel coherently across that gap, and Brian Josephson's 1962 prediction <d-cite key="josephson1962possible"></d-cite> tells you how. If the algebra below blurs together, here is the one fact to carry past it: this junction is the only *nonlinear* element in the circuit, and that nonlinearity is why the energy ladder can come out uneven. The supercurrent through the junction and the voltage across it obey
+A Josephson junction consists of two superconductors separated by a weak link. For an ideal tunnel junction, the supercurrent $$I$$ depends on the superconducting phase difference $$\phi$$ through $$I=I_c\sin\phi$$, where $$I_c$$ is the critical current. The corresponding potential energy is <d-cite key="josephson1962possible,blais2021circuit"></d-cite>
 
 $$
-I = I_c \sin\phi, \qquad V = \frac{\hbar}{2e}\,\frac{d\phi}{dt},
+U(\phi)=-E_J\cos\phi,\qquad E_J=\frac{\hbar I_c}{2e}.
 $$
 
-where $\phi$ is the quantum phase difference across the junction and $I_c$ is its critical current. Integrate the voltage relation and you find the junction stores energy as a function of phase:
+Near the bottom of the well, the quadratic term gives the familiar oscillator. The next term, $$-E_J\phi^4/24$$, lowers the energy of the higher oscillator levels more than the lower ones. This produces the unequal spacing in Figure 1.
+
+## Designing a transmon
+
+Place a large capacitance across the junction. Denote the total capacitance by $$C_\Sigma$$ and the charging energy by $$E_C=e^2/(2C_\Sigma)$$. In the simplest model, the Hamiltonian is <d-cite key="koch2007transmon"></d-cite>
 
 $$
-U(\phi) = -E_J\cos\phi, \qquad E_J = \frac{\hbar I_c}{2e} = \frac{I_c\,\Phi_0}{2\pi},
+H=4E_C(\hat n-n_g)^2-E_J\cos\hat\phi.
 $$
 
-with $\Phi_0 = h/2e$ the flux quantum. That cosine is the whole trick. A linear inductor stores energy as $\tfrac12\Phi^2/L$, a parabola, which gives the even ladder. The junction behaves like a *nonlinear* inductor, and the curvature of $-E_J\cos\phi$ changes as you climb it. Expand it about the bottom of the well:
-
-$$
--E_J\cos\phi \;=\; -E_J + \tfrac{1}{2}E_J\,\phi^2 - \tfrac{1}{24}E_J\,\phi^4 + \cdots
-$$
-
-The quadratic term is just a harmonic oscillator (even rungs); the quartic term is the anharmonicity that squeezes the rungs together as the energy rises, the unevenness Figure 1 demanded.
-
-Putting the junction in parallel with a capacitor gives the **transmon**, the design Jens Koch and colleagues introduced at Yale in 2007 <d-cite key="koch2007transmon"></d-cite> and still the workhorse of the field. The design collapses onto a single dimensionless knob, the ratio $E_J/E_C$, set by how large you make the capacitor. Its Hamiltonian is
-
-$$
-H = 4E_C\,(\hat n - n_g)^2 - E_J\cos\hat\phi,
-$$
-
-where $\hat n$ counts Cooper pairs that have crossed the junction, $\hat\phi$ is the conjugate phase, $E_J$ is the Josephson energy above, and $E_C = e^2/2C_\Sigma$ is the charging energy set by the total capacitance. Treating the cosine to leading order, the qubit frequency and the anharmonicity come out as
-
-$$
-\hbar\omega_{01} \approx \sqrt{8E_J E_C} - E_C, \qquad \alpha \equiv \hbar(\omega_{12}-\omega_{01}) \approx -E_C .
-$$
-
-To put numbers on it: a typical transmon runs with $E_J/h \sim 15$–$20$ GHz and $E_C/h \sim 0.2$–$0.3$ GHz, so $\omega_{01}/2\pi \approx 5$ GHz while the anharmonicity $\lvert\alpha\rvert/h$ is only about 200–300 MHz, a few percent of the transition frequency. That sliver of unevenness is the entire margin separating a working qubit from a leaky oscillator, which is why "small anharmonicity" is a phrase the field says nervously.
+The operator $$\hat n$$ counts excess Cooper pairs on an island, $$n_g$$ is the offset charge in Cooper-pair units, and $$\hat\phi$$ is the phase difference conjugate to $$\hat n$$. The first term penalizes charge imbalance. The second favors a well-defined phase near a minimum of the cosine.
 
 <figure class="l-body" style="text-align:center; margin:1.5rem auto; max-width:640px;">
   <svg viewBox="100 0 540 320" role="img" aria-label="Transmon circuit schematic: a closed loop with a large shunt capacitor on the left branch and a Josephson junction, drawn as a box with a diagonal cross, on the right branch. A dot on the top wire and a dot on the bottom wire mark the two superconducting islands. A microwave drive line, labelled about 5 gigahertz, couples capacitively to the circuit from the lower left. A label notes the transmon regime, E_J over E_C much greater than one." style="width:100%; height:auto; font-family:sans-serif;">
@@ -154,16 +138,25 @@ To put numbers on it: a typical transmon runs with $E_J/h \sim 15$–$20$ GHz an
     <text x="158" y="272" fill="#4f7cff" font-size="11.5" text-anchor="middle">~5 GHz drive</text>
     <text x="360" y="290" fill="currentColor" font-size="14" text-anchor="middle">transmon regime: &#160; E<tspan font-size="10.5" dy="3">J</tspan><tspan dy="-3"> / E</tspan><tspan font-size="10.5" dy="3">C</tspan><tspan dy="-3" font-size="14"> &#8811; 1</tspan></text>
   </svg>
-  <figcaption style="margin-top:.5rem;"><b>Figure 2.</b> The transmon: a Josephson junction (the box-and-cross symbol, a nonlinear inductor) shunted by a large capacitor. A dot marks each of the two superconducting **islands**, whose Cooper-pair imbalance is the operator $\hat n$; a microwave line couples in capacitively to drive the qubit, while readout happens separately, through a dispersively coupled resonator (below). Running deep in the regime $E_J/E_C \gg 1$ flattens the qubit's sensitivity to stray charge noise.</figcaption>
+  <figcaption style="margin-top:.5rem;"><b>Figure 2.</b> The junction and its shunt capacitance set the spectrum. A small coupling capacitor admits a microwave drive. The separate readout resonator is omitted.</figcaption>
 </figure>
 
-Why "transmon" rather than the earlier **Cooper pair box**, the very first solid-state qubit, demonstrated by Nakamura and colleagues in 1999 <d-cite key="nakamura1999coherent"></d-cite>? The Cooper pair box ran at small $E_J/E_C$, where the levels are strongly anharmonic but acutely sensitive to stray electric charge: a single drifting electron on a nearby surface would yank the qubit frequency around and dephase it in nanoseconds. Koch's insight was that pushing the capacitor large, into $E_J/E_C \gg 1$ (today typically 50–100), suppresses that charge sensitivity *exponentially* while costing you only a *polynomially* small anharmonicity <d-cite key="koch2007transmon"></d-cite>. You give up a little of the unevenness you fought to get, and in exchange the qubit stops caring about charge noise. That trade, quantified in one 2007 paper, is why essentially every large superconducting processor today is built from transmons.
+In the transmon regime, $$E_J/E_C\gg1$$. Write $$f_{ij}$$ for a transition frequency in cycles per second. To leading order, the oscillator and quartic terms give <d-cite key="koch2007transmon"></d-cite>
+
+$$
+f_{01}\simeq\frac{\sqrt{8E_JE_C}-E_C}{h},
+\qquad f_{12}-f_{01}\simeq-\frac{E_C}{h}.
+$$
+
+The second quantity is the **anharmonicity** in frequency units. For an illustrative design with $$E_J/h=15$$ GHz and $$E_C/h=0.25$$ GHz, these formulas give $$f_{01}\approx5.23$$ GHz and $$f_{12}\approx4.98$$ GHz. The frequencies differ by about 250 MHz. A microwave pulse centered at the first frequency can still contain spectral weight at the second.
+
+Why choose such a small separation? In the earlier Cooper-pair box, variations in offset charge could shift the transition frequency substantially. As $$E_J/E_C$$ grows, the dependence on offset charge falls exponentially in the square root of that ratio. Relative anharmonicity decreases much more slowly. This difference makes it possible to reduce charge sensitivity while retaining enough frequency selectivity for control. <d-cite key="nakamura1999coherent,koch2007transmon"></d-cite>
 
 <figure class="l-body" style="text-align:center; margin:1.5rem auto; max-width:680px;">
-  <svg viewBox="0 0 720 360" role="img" aria-label="Two schematic curves versus the ratio E_J over E_C on a logarithmic axis from 1 to 100. A red charge-sensitivity curve starts high at small ratio and crashes exponentially toward zero by a ratio of about ten. A teal anharmonicity curve starts high and declines only gently, polynomially, across the whole range. A shaded blue band near 50 to 100 marks the transmon sweet spot; the small-ratio end is labelled the Cooper-pair box, very anharmonic but charge-noisy." style="width:100%; height:auto; font-family:sans-serif;">
+  <svg viewBox="0 0 720 360" role="img" aria-label="Two schematic curves versus the ratio E_J over E_C on a logarithmic axis from 1 to 100. A red charge-sensitivity curve starts high at small ratio and decreases rapidly as the ratio increases. A teal anharmonicity curve starts high and declines only gently, polynomially, across the whole range. A shaded blue band near 50 to 100 marks the illustrative transmon range; the small-ratio end is labelled the Cooper-pair box, very anharmonic but charge-noisy." style="width:100%; height:auto; font-family:sans-serif;">
     <rect x="574" y="48" width="86" height="252" fill="#4f7cff" fill-opacity="0.18" stroke="#4f7cff" stroke-width="1" stroke-dasharray="3 3"/>
     <text x="617" y="38" fill="#4f7cff" font-size="12" text-anchor="middle">transmon</text>
-    <text x="617" y="52" fill="#4f7cff" font-size="12" text-anchor="middle">sweet spot</text>
+    <text x="617" y="52" fill="#4f7cff" font-size="12" text-anchor="middle">design range</text>
     <line x1="80" y1="300" x2="680" y2="300" stroke="currentColor" stroke-width="1.4"/>
     <line x1="80" y1="300" x2="80" y2="45" stroke="currentColor" stroke-width="1.4"/>
     <text x="60" y="175" fill="currentColor" font-size="12" transform="rotate(-90 60 175)" text-anchor="middle">relative magnitude</text>
@@ -181,84 +174,62 @@ Why "transmon" rather than the earlier **Cooper pair box**, the very first solid
     <polyline points="90,70 118,104 140,162 176,222 226,266 289,291 375,299 480,300 660,300" fill="none" stroke="#ef4444" stroke-width="2.6"/>
     <polyline points="90,70 150,112 226,150 300,182 375,202 450,219 511,231 574,243 660,252" fill="none" stroke="#14b8a6" stroke-width="2.6"/>
     <line x1="220" y1="66" x2="248" y2="66" stroke="#ef4444" stroke-width="2.6"/>
-    <text x="254" y="70" fill="currentColor" font-size="12.5">charge sensitivity &#8212; crashes exponentially</text>
+    <text x="254" y="70" fill="currentColor" font-size="12.5">charge sensitivity &#8212; decreases exponentially</text>
     <line x1="220" y1="90" x2="248" y2="90" stroke="#14b8a6" stroke-width="2.6"/>
-    <text x="254" y="94" fill="currentColor" font-size="12.5">anharmonicity &#124;&#x03B1;&#124;/&#x03C9;&#8320;&#8321; &#8212; falls only polynomially</text>
+    <text x="254" y="94" fill="currentColor" font-size="12.5">anharmonicity &#124;&#x03B1;&#124;/&#x03C9;&#8320;&#8321; &#8212; decreases more slowly</text>
     <text x="175" y="290" fill="currentColor" font-size="11.5" text-anchor="middle">&#8592; Cooper-pair box (charge-noisy)</text>
   </svg>
-  <figcaption style="margin-top:.5rem;"><b>Figure 3.</b> The trade that makes the transmon: pushing $E_J/E_C$ to $\approx 50$–$100$ buys near-total immunity to charge noise (red) for the price of a modestly smaller anharmonicity (teal). The far-left corner, sharply anharmonic but charge-noisy, is the original Cooper-pair box. (Vertical scale is schematic.)</figcaption>
+  <figcaption style="margin-top:.5rem;"><b>Figure 3.</b> Schematic dependence on the energy ratio. The two curves are normalized separately. The shaded region illustrates a design range, and the appropriate choice depends on the drive and noise environment.</figcaption>
 </figure>
 
-Two engineering facts about how the thing is made and cooled seed every later virtue and vice:
+## Driving and measuring the circuit
 
-- **Fabrication.** Aluminum, niobium, or tantalum films on silicon or sapphire, patterned by the same lithography that makes CPUs. Because no two thin oxide barriers come out identical, every junction is a little different: each qubit is a snowflake with its own frequency, needing its own calibration. Hold that thought; it comes due in the cost section.
-- **Refrigeration.** The chip lives at the bottom of a dilution refrigerator at roughly **10–20 millikelvin**, over a hundred times colder than the 2.7 K cosmic microwave background. Only that cold makes the metal superconduct *and* quiets thermal noise enough for quantum behavior to survive. That chandelier of gold-plated plates you have seen in every quantum-computing press photo is the fridge, and it is fussier than any wine cellar.
+**Prepare.** Cooling reduces thermal excitation. For a two-level system in equilibrium the excited-to-ground population ratio is $$\exp[-hf_{01}/(k_B T)]$$. A 5 GHz transition corresponds to $$hf_{01}/k_B\approx 0.24$$ K. Even in a cold refrigerator, stray radiation and residual excitations can leave a measurable population in level 1. Measurements and active reset can help prepare the next round. <d-cite key="kjaergaard2020superconducting,blais2021circuit"></d-cite>
 
-To **operate** the qubit you send microwave pulses, typically near 5 GHz and resonant with $\omega_{01}$, down a control line. A calibrated pulse a few tens of nanoseconds long rotates $\vert 0\rangle\leftrightarrow\vert 1\rangle$ (a single-qubit gate). The anharmonicity sets a hard speed limit: a gate cannot run much faster than about $h/\lvert\alpha\rvert$, a few nanoseconds, without driving population up into $\vert 2\rangle$. Pulses are therefore shaped (the standard trick, *DRAG*, adds an out-of-phase component that cancels the leakage) to stay inside the qubit subspace.
+**Rotate.** A microwave pulse near $$f_{01}$$ rotates the qubit. In the rotating frame its phase selects an axis in the equatorial plane, and the integrated drive strength sets the angle. Making the pulse shorter broadens its spectrum. Pulse shaping can suppress unwanted excitation while preserving the intended rotation. <d-cite key="blais2021circuit"></d-cite>
 
-Two-qubit gates split the field into two camps, and the split explains why an IBM chip and a Google chip look so different despite using the same transmon. Google and many others make their qubits **frequency-tunable**: they replace the single junction with a two-junction **SQUID** loop (a superconducting quantum interference device) whose effective $E_J$, and hence $\omega_{01}$, is set by a magnetic flux threaded through it, then entangle a pair by briefly tuning the two into resonance (or through a tunable coupler) to run a fast CZ or iSWAP gate. IBM takes the other road: **fixed-frequency** transmons driven purely by microwaves, entangled through the **cross-resonance** effect, where driving one qubit at its neighbor's frequency makes the pair pick up a conditional rotation with no tuning required. Tunability buys speed; fixed frequency buys immunity to flux noise. You pay for whichever knob you keep.
+**Entangle.** Two coupled transmons have joint levels. In one controlled-Z implementation, a pulse brings the computational state $$\lvert11\rangle$$ near a noncomputational state such as $$\lvert02\rangle$$. Their coupling shifts the energy of $$\lvert11\rangle$$. After the pulse returns the population to the computational subspace, the desired extra phase is $$\pi$$, up to local rotations. Another approach, cross-resonance, drives one qubit near a neighbor’s transition so that the neighbor’s rotation depends on the first qubit. <d-cite key="kjaergaard2020superconducting,blais2021circuit"></d-cite>
 
-One more operation, and it is the one the build-it story usually forgets: you have to **read the answer out**. You do not measure the transmon directly. You couple it to a separate microwave **readout resonator** and work in the *dispersive* regime, where qubit and resonator are far detuned. There the qubit's state pulls the resonator's frequency one way for $\vert 0\rangle$ and the other for $\vert 1\rangle$ (a shift $\pm\chi$), so you bounce a probe tone off the resonator, read the phase it returns with, and learn the qubit state without ever landing a real photon on the qubit. This framework, artificial atoms exchanging microwave photons with a cavity, is **circuit quantum electrodynamics (circuit QED)**, the architecture the field is built on. Readout is the slowest, noisiest step in the stack (hundreds of nanoseconds, around 99% fidelity), which is why it looms large in every error budget and why each chip carries Purcell filters (which keep the qubit from radiating away down its readout line) and near-quantum-limited amplifiers to pull the signal out faster and cleaner.
+**Read out.** In dispersive readout the qubit shifts the resonance of a nearby microwave resonator. A probe reflects or transmits differently for the two states. Integrating the signal longer can separate the distributions more clearly, but also gives an excited qubit longer to decay. A readout benchmark should specify the integration time and what state the qubit is left in. <d-cite key="blais2021circuit"></d-cite>
 
-## Why it is a front-runner
+## Three different ways to lose information
 
-Superconducting qubits lead the field for three reasons that all trace back to that fabrication-and-control story: they are **fast, manufacturable, and crowded**.
+Relaxation, dephasing, and leakage call for different remedies.
 
-**Fast.** Gate times are tens of nanoseconds. Google's processors, for instance, run single-qubit gates in about **25 ns** and two-qubit (CZ) gates in about **34 ns** <d-cite key="google2023surface"></d-cite>; across the field single-qubit gates land in the ~10–50 ns range and two-qubit gates around ~25–70 ns. That is roughly **100 to 1000 times faster than trapped-ion gates**, which take microseconds <d-cite key="ballance2016highfidelity"></d-cite>. In quantum computing, speed is hard currency: coherence is finite, so the faster each gate, the more operations you finish before the qubit forgets. Put concretely, a ~30 ns gate against a ~100 µs coherence time leaves room for only a few thousand operations before the state blurs, which is why per-gate error has to be driven toward $10^{-3}$ and below, and why error correction is structural rather than optional.
+- **Relaxation** transfers population from level 1 to level 0. The time constant $$T_1$$ measures the decay of excess excited-state population.
+- **Dephasing** randomizes the relative phase of the computational states. For independent exponential relaxation and pure dephasing, $$1/T_2=1/(2T_1)+1/T_\phi$$. Slow frequency fluctuations can make the measured coherence time depend strongly on whether the experiment uses an echo.
+- **Leakage** puts population outside the computational pair of levels. A leaked qubit can remain there through subsequent gates and disturb several neighbors. Modeling every operation as an independent bit or phase flip can miss this effect. <d-cite key="blais2021circuit,google2026temporal"></d-cite>
 
-**Manufacturable.** Because qubits are *printed*, the apparatus of semiconductor manufacturing (lithography, integration, on-chip wiring, foundry processes) is available. Scaling up means making a bigger chip, not a bigger laser-and-vacuum apparatus. This is why the raw qubit-count records belong to this platform, and why IBM, Google, and a crowd of startups can iterate on hardware every year.
+Materials improvements address one part of this problem. Bland and colleagues studied tantalum transmons on high-resistivity silicon and reported a maximum $$T_1$$ of **1.68 ms** on their best qubit. Their time-averaged quality factors across 45 devices give a different view of reproducibility. Neither statistic measures how often a busy processor leaks during a two-qubit gate. <d-cite key="bland2025tantalum"></d-cite>
 
-**Crowded.** Nearly every quantum-computing headline of the past decade debuted on superconducting hardware, which means a deep, fast-moving ecosystem of tools, talent, and money. Fidelities reflect the maturity: Google's Willow processor reports single-qubit gate fidelity around **99.97%** and a best-case two-qubit (CZ) fidelity around **99.88%**, each benchmarked one gate at a time <d-cite key="google2024willow"></d-cite>. Those numbers are strong, but every one carries an asterisk, and reading fidelity specs correctly is most of the battle. That is the subject of the next section.
+## What larger processors have demonstrated
 
-## The honest costs
+### Running a benchmark circuit
 
-Now settle the bill. Superconducting's weaknesses are as real as its strengths, and they are not bugs to be patched so much as the flip side of the same design choices.
+One way to test a processor is to run circuits whose output distributions are difficult to reproduce on a classical computer. The Sycamore random-circuit sampling experiment was followed by improved classical approaches to sampling those circuits. A different 2025 experiment measured a correlation function by evolving a circuit forward and backward with an intervening perturbation. The first task asks for samples and the second for an observable. For either task a speed comparison depends on the accuracy target and the classical method chosen. <d-cite key="arute2019supremacy,pan2022solving,google2025echoes"></d-cite>
 
-**The cold, and the wiring wall.** A dilution refrigerator is expensive and finicky, but the deeper problem is what scaling does inside it. Every qubit needs its own control and readout lines threaded from room temperature down to 10 mK, and every one of those lines carries heat and noise. IBM's 1121-qubit **Condor** processor reportedly packs *over a mile* of high-density cryogenic wiring into a single fridge <d-cite key="ibm2023condor"></d-cite>. You cannot keep adding wires forever: the heat load and the physical congestion become a hard wall. This, not the qubits themselves, is the most concrete obstacle to brute-force scaling, and it is why the field is pivoting toward cryogenic control electronics and multiplexing.
+### Protecting a memory
 
-**Coherence is short.** Two numbers matter here: $T_1$, how long the excited state survives before it relaxes (energy loss), and $T_2$, how long the qubit keeps its phase before it dephases, bounded by $T_2 \le 2T_1$. In practice $T_2$ is both the shorter and the harder-won. In typical transmons both sit around **0.1–0.4 ms** <d-cite key="kjaergaard2020superconducting"></d-cite><d-cite key="place2021tantalum"></d-cite>. The culprits are concrete, not mysterious: two-level-system (TLS) defects in the amorphous oxides on surfaces and interfaces, stray non-equilibrium quasiparticles, and Purcell decay leaking energy out through the readout and control lines. That is why a decade of materials work, swapping niobium for tantalum and cleaning up interfaces to starve the TLS bath, pays off, culminating in a Princeton-led group pushing a 2D transmon's $T_1$ to a record **1.68 ms** in 2025 <d-cite key="bland2025tantalum"></d-cite>. (Cosmic rays and ambient radiation occasionally dump energy across the whole chip at once, causing the correlated, multi-qubit error bursts that the surface code, which assumes errors strike independently, least likes to see.) Even that record is *thousands of times* shorter than the seconds-scale coherence of neutral atoms and the seconds-to-minutes coherence of trapped ions. Superconducting copes by being fast: it is the fable's hare with the moral inverted, winning *because* it never naps.
+A surface code repeatedly measures local checks on a two-dimensional array. Their outcomes reveal changes associated with errors. A decoder combines the history of those changes to infer a correction. If physical errors are sufficiently rare and favorably distributed, increasing the code distance can lower the logical error rate despite requiring more physical operations. <d-cite key="fowler2012surface,google2023surface"></d-cite>
 
-**Snowflakes and nearest neighbors.** The fabrication spread comes due here. Because every junction is slightly different, every qubit must be individually tuned, and some pairs land at colliding frequencies that have to be designed around. Connectivity is mostly nearest-neighbor on a 2D grid, so entangling a distant pair means relaying the information through a chain of SWAP gates, the opposite of the all-to-all connectivity ions enjoy. Tunable couplers help switch interactions on and off and suppress crosstalk, but crosstalk remains the platform's perennial headache.
+The Willow experiment measured a suppression factor of $$2.14\pm0.02$$ for each increase of two in code distance. Its distance-seven memory used 101 physical qubits and reached **0.143% ± 0.003% logical error per cycle**. The separate real-time decoding demonstration used distance five. Quoting the larger code’s error rate together with the smaller code’s decoding performance as one operating point would conflate two experiments. <d-cite key="google2024willow"></d-cite>
 
-Put those together and the in-machine numbers are soberer than the lab records. On real multi-qubit processors the **median two-qubit gate fidelity** is around 99.5%: Rigetti's 84-qubit Ankaa-3 reports a median two-qubit fidelity of **99.5%** <d-cite key="rigetti2024ankaa"></d-cite>, and USTC's 105-qubit Zuchongzhi 3.0 reports about **99.62%** <d-cite key="ustc2025zuchongzhi"></d-cite>. Three distinctions keep the marketing in check, and they trip up almost every popular summary:
+### Operating on two protected qubits
 
-1. **Single-qubit is not two-qubit.** The best single-qubit gates of any superconducting qubit, fluxonium, a junction shunted by a large **superinductor**, exceed 99.99% <d-cite key="somoroff2023fluxonium"></d-cite>; two-qubit gates are the hard part and run a notch or two lower. When someone quotes "four nines," check which gate they mean.
-2. **A lab record is not an in-machine median.** Those headline fidelities are achieved on a handful of qubits under ideal tune-up; the *median* across a hundred-qubit chip is meaningfully worse, and the median is what runs your circuit.
-3. **A physical qubit is not a logical qubit.** At current quantum-error-correction overhead, those 1121 physical qubits buy only about one to a few *usable* logical qubits, with the exact count set by the target error rate, since each protected logical qubit consumes hundreds of physical ones. Error correction is an overhead, not a discount.
+In **lattice surgery**, adjacent patches of a code temporarily share checks. The resulting measurements can reveal a joint property, such as the parity of two logical qubits, without measuring their values separately. This is a building block for entangling and teleporting encoded states.
 
-And the gap that frames the whole endeavor: running large-scale algorithms such as Shor-scale factoring or fault-tolerant chemistry calls for logical error rates of roughly $10^{-10}$ or lower, and commonly $10^{-12}$–$10^{-15}$ for cracking real cryptographic keys, because total error grows with the astronomical gate count <d-cite key="fowler2012surface"></d-cite>. That is a chasm below today's ~$10^{-3}$ physical gate errors; a logical error of $10^{-6}$ is a near-term, modest-circuit milestone, not the destination. Closing that gap is the entire point of quantum error correction, and it is the field's hardest current problem.
+An October 2026 preprint by Harper and colleagues reports logical Bell-state fidelities above 93% on IBM’s 120-qubit Phoenix processor using lattice surgery. The authors selected working regions of the chip and incorporated noise information into decoding. Their three-logical-qubit teleportation experiments gave fidelities from 78% to 93%. These tasks require more than preserving a single patch, which is why the memory error per cycle cannot predict those figures on its own. <d-cite key="harper2026phoenix"></d-cite>
 
-## State of the art
+### Following an error through time
 
-The superconducting scoreboard is a parade of hard-won milestones, each of which means *less* than the headline and *more* than the cynics allow. The trick is to read each one precisely.
+A November 2026 Willow preprint reports a test sensitive to faults that persist across correction cycles. The team linked a slowly decaying error contribution to heating of data qubits into level 3 and studied a modified circuit that changes how qubits participate in successive checks. This is a useful connection back to Figure 1. Levels omitted from the two-state description can determine how reliably a processor measures a long sequence of checks. The stability test probes a particular failure mode, so its error probability should be quoted separately from the memory benchmark. <d-cite key="google2026temporal"></d-cite>
 
-**2019: Sycamore and "quantum supremacy."** Google's 53-qubit Sycamore sampled a random quantum circuit in about 200 seconds and claimed a classical supercomputer would need on the order of 10,000 years to match it <d-cite key="arute2019supremacy"></d-cite>. It was a real landmark, the first experimental claim that a programmable quantum device had outrun classical hardware on *some* task. But the "10,000 years" estimate did not survive contact with cleverer classical algorithms: a 2022 tensor-network method reproduced the sampling task in about **15 hours on a GPU cluster** <d-cite key="pan2022solving"></d-cite>, collapsing the claimed gap. The lasting lesson is that "supremacy" claims are a moving target, defined against the *best known* classical algorithm, which keeps improving.
+## Connecting two chips
 
-**2024: Willow goes below threshold.** Google's 105-qubit **Willow** chip ran surface codes at code distances 3, 5, and 7 and showed the logical error rate *dropping* by a factor $\Lambda \approx 2.14$ each time the code grew <d-cite key="google2024willow"></d-cite>. This is the long-promised "below threshold" regime: error correction that *helps*, with the encoded qubit outliving its best physical component. It is arguably more important than 2019, but read the fine print. What Willow demonstrated is a quantum **memory** that gets better with scale, not a quantum *computation*. Storing a logical qubit faithfully is the prerequisite for fault-tolerant computing, not the thing itself.
+Local control and long-distance communication favor different frequencies. A transmon couples naturally to microwave fields. A long fiber link typically carries optical photons. A quantum frequency converter must transfer the state with high efficiency while adding little noise. Attenuation and added noise affect the chance of a successful transfer and the fidelity of the state that arrives. <d-cite key="lauk2020transduction,han2021microwaveoptical"></d-cite>
 
-**2025: "Quantum Echoes" and *verifiable* advantage.** In October 2025 Google reported, again on Willow, a measurement of an out-of-time-order correlator (an "echo" probing how quantum information scrambles) running roughly **13,000 times faster** than the best known classical algorithm <d-cite key="google2025echoes"></d-cite>. The load-bearing word is **verifiable**: unlike the 2019 random-sampling bitstrings, whose correctness was hard to confirm, this result is a stable physical observable that another quantum computer can reproduce and cross-check. That is a meaningful step up in rigor. The honest caveat, which Google states plainly, is that this is still a *physics-simulation* task, measuring quantum dynamics, rather than a general-purpose useful computation. The molecular-structure application they demonstrated alongside it is validated against experiment but is not itself beyond classical reach at this scale.
-
-**The qubit-count flex.** IBM's **Condor** reached **1121 physical qubits** in 2023 <d-cite key="ibm2023condor"></d-cite>, a "we can build it this big" demonstration that was never productized. The actual workhorses are smaller and better: IBM's 156-qubit **Heron** <d-cite key="ibm2024heron"></d-cite> and 120-qubit **Nighthawk** <d-cite key="ibm2025nighthawk"></d-cite>, and Google's 105-qubit Willow. The race stopped being about raw qubit count years ago.
-
-**The players, and their bets.** Here the milestones resolve into a single argument: *different error-correction philosophies, one shared transmon.* IBM (Condor / Heron / Nighthawk) is betting on quantum LDPC codes — its "gross code" packs 12 logical qubits into 144 data qubits, far cheaper than the surface code's overhead <d-cite key="bravyi2024ldpc"></d-cite>. Google (Willow) is driving the surface code below threshold. AWS's **Ocelot** is built from bosonic "cat qubits" that suppress one error type in hardware, leaving the code less to fix <d-cite key="putterman2025ocelot"></d-cite>. USTC fields Zuchongzhi 3.0 <d-cite key="ustc2025zuchongzhi"></d-cite>; Rigetti, IQM, and others round out the field. Four bets, one circuit — and it is that circuit's macroscopic-quantum bedrock that just earned its 1980s pioneers (Clarke, Devoret, Martinis) the 2025 Physics Nobel <d-cite key="clarke2025nobel"></d-cite>, a prize for the foundation, never for any one computer.
-
-## Where it sits
-
-Superconducting qubits are a **fast but high-maintenance front-runner**. They win on speed, manufacturability, and ecosystem; they pay for it in cryogenics, short coherence, fabrication spread, and one weakness that does not show up on any gate-fidelity spec: they are terrible at networking.
-
-That last point deserves a sentence, because this series keeps one eye on whether a qubit can *network* as well as compute. A superconducting qubit speaks in ~5 GHz microwave photons, and microwave photons cannot travel down an optical fiber the way telecom-band light does — glass is transparent only near 200 THz, some four orders of magnitude higher in frequency, and a lone 5 GHz photon would in any case drown in the thermal noise of any room-temperature link. Linking two superconducting processors over fiber requires **microwave-to-optical quantum transduction**, a translation step whose efficiency — especially in the low-added-noise regime a true quantum link demands — is still only a few percent in practice, a few tens of percent at the most optimistic edge <d-cite key="han2021microwaveoptical"></d-cite><d-cite key="lauk2020transduction"></d-cite>. No two superconducting processors have yet been linked by an optical quantum channel. As a computing core, superconducting is a front-runner; as a future quantum-internet node, its honest answer is "not yet."
-
-| | Superconducting | Trapped ion | Neutral atom | Photonic |
-|---|---|---|---|---|
-| **Qubit** | printed circuit (transmon) | a real atom (ion) | a real atom | a photon |
-| **Gate speed** | very fast (~10–70 ns) | slow (~µs) | slow (~µs) | n/a (measurement) |
-| **Coherence** | short (~0.1–1.7 ms) | very long (s–min) | long (s) | loss-limited |
-| **Connectivity** | mostly nearest-neighbor | all-to-all | reconfigurable | hard (no interaction) |
-| **Operating temp** | ~10 mK (dilution fridge) | room-temp vacuum | room-temp vacuum | room temperature |
-| **As a network node** | needs transduction | natural (emits photons) | promising | it *is* the photon |
-
-No platform wins every row, which is the whole reason five of them are still in the race. If you want a cloud-accessible, general-purpose, engineering-leading quantum computer *today*, superconducting is the most realistic pick — a math genius who happens to live in a refrigerator and cannot use a phone. But if your wish list includes long memory and a photon you can fire at a distant node, the next routes in this series are about to look very attractive. Up next: what happens when you stop *faking* the atom and trap a real one — **trapped ions**.
+For a processor designer, one useful comparison is the cost of moving information across a chip through local gates versus waiting for a heralded connection between modules. The [trapped-ion article](/blog/2026/trapped-ion-qubits/) examines a platform where the memory itself has optical transitions, and where creating a remote pair has a measurable waiting time.
 
 ---
 
-**More in this series — [How to Build a Quantum Computer](/blog/2026/how-to-build-a-quantum-computer/):** [Superconducting](/blog/2026/superconducting-qubits/) · [Trapped ion](/blog/2026/trapped-ion-qubits/) · [Neutral atom](/blog/2026/neutral-atom-qubits/) · [Photonic](/blog/2026/photonic-qubits/) · [Other platforms](/blog/2026/other-qubit-platforms/)
+**[Series overview](/blog/2026/how-to-build-a-quantum-computer/)** · [Superconducting](/blog/2026/superconducting-qubits/) · [Trapped ion](/blog/2026/trapped-ion-qubits/) · [Neutral atom](/blog/2026/neutral-atom-qubits/) · [Photonic](/blog/2026/photonic-qubits/) · [Other platforms](/blog/2026/other-qubit-platforms/)

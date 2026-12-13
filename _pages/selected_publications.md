@@ -2,7 +2,7 @@
 layout: page
 permalink: /selected-publications/
 title: representative publications
-nav_title: rep. publications
+nav_title: rep. pubs
 description:
 nav: true
 nav_order: 2

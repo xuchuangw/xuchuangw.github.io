@@ -1,92 +1,103 @@
 ---
 layout: distill
-title: "Quantum networks: moving qubits and entanglement, not bits"
-description: "A 5-minute primer on what quantum networks are, why they matter, how they work, and the algorithmic questions my group works on."
+title: "Quantum networks and the cost of a usable entangled pair"
+description: "How repeaters connect distant memories, what experiments have demonstrated, and how we learn which links to use."
 date: 2026-03-18
 tags: quantum
 categories: research
 giscus_comments: false
 related_posts: true
+bibliography: quantum_computing_101.bib
 authors:
   - name: Xuchuang Wang
     url: "/"
+version: "1.1"
+last_updated: 2026-12-13
+changelog:
+  - version: "1.1"
+    date: 2026-12-13
+    note: "Added recent remote-entanglement and coexistence results, a worked example of link inference, and primary references."
+  - version: "1.0"
+    date: 2026-03-18
+    note: "Initial publication."
 toc:
-  - name: What is a quantum network?
-  - name: Why quantum networks?
-  - name: How do quantum networks work?
-  - name: Where my research fits
+  - name: "What is a quantum network?"
+  - name: "What can two nodes do together?"
+  - name: "How a repeater buys time"
+  - name: "What can we infer from the endpoints?"
+  - name: "Where my research fits"
 ---
 
-The internet you are reading this on moves **bits**. The next one will also move **qubits and entanglement**, a different kind of resource that supports computing, sensing, and security guarantees no classical network can match. This page is a quick tour of where the field is heading, and where my recent research fits in.
+Suppose Alice can request an entangled pair from either of two links. One delivers a pair in nearly every attempt. The other succeeds rarely, but its pairs are closer to the state she needs. Which link should she choose?
+
+Alice needs to specify **how good the pair must be and when she needs it**. That question connects the physics of a quantum link to the algorithms that route traffic and diagnose faults. It also explains why a record transmission distance tells us little about the service a network can provide.
 
 ## What is a quantum network?
 
-A **quantum network** is communication infrastructure for transmitting _quantum_ information, meaning qubits and, above all, **entanglement**, between distant nodes. Where classical networks shuttle 0s and 1s, quantum networks use superposition and entanglement to enable capabilities that are _provably impossible_ in a classical world.
+A quantum network connects devices that can transmit quantum states or share entanglement. I will focus on networks that distribute entangled pairs between memories. A useful target is the following Bell state. <d-cite key="wehner2018internet"></d-cite>
 
-The basic primitive is not "send a bit" but "**share an entangled pair** between two remote nodes." Once two nodes share entanglement, they can teleport qubits, generate shared secret keys, or coordinate measurements with sub-classical noise. Almost every application of a quantum network reduces to one question: _how do we deliver high-fidelity entanglement, where it is needed, when it is needed?_
+$$
+\lvert\Phi^+\rangle =
+\frac{\lvert 00\rangle+\lvert 11\rangle}{\sqrt{2}}.
+$$
 
-<div class="row justify-content-center">
-    <div class="col-12 col-md-10">
-        <img src="/assets/img/quantum_network_what.svg" alt="Quantum network diagram showing nodes transmitting quantum information" class="img-fluid rounded" />
-    </div>
-</div>
+Each endpoint holds one qubit. If Alice and Bob both measure in the computational basis, their results agree, though each result alone is random. Two classical bits can also agree perfectly. To certify entanglement, the endpoints need additional evidence, such as correlations in a complementary measurement basis. For a prepared state $$\rho$$, the fidelity to this target is $$F=\langle\Phi^+\rvert\rho\lvert\Phi^+\rangle$$. Estimating it requires repeated preparations.
 
-## Why quantum networks?
+A **herald** is a classical signal that tells the endpoints when a preparation attempt has succeeded. Fidelity describes the heralded ensemble. The heralding probability describes how often it is available. If the pair waits in memory, its fidelity at use can be lower than its fidelity at preparation. <d-cite key="azuma2023repeaters"></d-cite>
 
-Three applications drive the field, and they map onto three technological frontiers.
+<figure class="l-body">
+  <img src="/assets/img/quantum_network_what.svg" alt="Alice and Bob connect through a repeater. Other links extend to a sensor and a quantum processor." class="img-fluid rounded" />
+</figure>
 
-### 1. Distributed quantum computing: scaling beyond a single chip
+## What can two nodes do together?
 
-A single quantum processor is bounded by how many qubits it can host coherently. Networking many smaller processors via entanglement turns them into a **single, larger virtual machine**, the quantum analogue of how classical data centers scale by interconnect rather than by chip size. This is one of the more plausible paths to fault-tolerant, large-scale quantum computation.
+**Teleport a state or implement a gate.** In ideal qubit teleportation, Alice measures her input together with her half of a Bell pair. She sends Bob two classical bits identifying the correction to apply. The protocol consumes the pair and the original input. In a related experiment, Main and colleagues used remote entanglement to implement a controlled-Z gate across two trapped-ion modules. They measured an average gate fidelity of about 86% once the resource was available. The wait to prepare the resource is a separate cost. <d-cite key="bennett1993teleport,main2025distributed"></d-cite>
 
-### 2. Distributed quantum sensing: precision past the shot-noise limit
+**Compare clocks.** Nichol and colleagues entangled two strontium ions about two meters apart. Under probe-laser dephasing, they measured a frequency shift with half the uncertainty of their conventional correlation-spectroscopy comparison. For a network of clocks, the corresponding question is whether that gain survives the time spent preparing the entangled state. <d-cite key="nichol2022clocks"></d-cite>
 
-Distributing entangled states across an array of sensors lets them measure in concert, reaching precision _beyond_ what any classical sensor network can achieve. Applications include gravitational-wave detection, dark-matter searches, clock networks, and long-baseline interferometry.
+**Establish a secret key.** In quantum key distribution (QKD), the parties use observed statistics to bound an adversary’s information under a specified device and protocol model. They authenticate classical messages, reconcile discrepancies, and compress the key to reduce information leakage. If the data do not support a secure key, they abort. Some protocols use entanglement, while others prepare and measure optical signals directly. Ordinary noise and eavesdropping need not be distinguishable. <d-cite key="scarani2009security,tupkary2026qkd"></d-cite>
 
-### 3. Quantum key distribution: security guaranteed by physics
+<figure class="l-body">
+  <img src="/assets/img/quantum_network_why.svg" alt="Three uses of quantum links. Distributed gates, comparisons between distant sensors, and key establishment under a security model." class="img-fluid rounded" />
+</figure>
 
-**QKD** lets two parties generate a shared secret key whose security rests on the laws of quantum mechanics: any eavesdropper _must_ disturb the channel, and that disturbance is detectable. This is information-theoretic security. It does not break when the adversary buys a bigger computer (or a quantum one).
+## How a repeater buys time
 
-<div class="row justify-content-center mt-4">
-    <div class="col-12 col-md-10">
-        <img src="/assets/img/quantum_network_why.svg" alt="Three pillars of quantum networks: distributed computing, sensing, and QKD" class="img-fluid rounded" />
-    </div>
-</div>
+With attenuation $$a$$ in decibels per unit length, a fiber of length $$L$$ transmits a fraction $$10^{-aL/10}$$ of the light. Splitting a span in two and immediately forwarding the same photon gives the same product of transmissions. Copying an arbitrary unknown state to amplify it perfectly would violate the no-cloning theorem. A memory-based repeater changes which attempts must succeed together. <d-cite key="wootters1982cloning,azuma2023repeaters"></d-cite>
 
-## How do quantum networks work?
+1. **Generate and store.** A repeater establishes a heralded pair with each neighbor. When one side succeeds first, the repeater holds that pair while the other side retries.
+2. **Swap.** A joint Bell measurement on the repeater’s two qubits can entangle the endpoints. They use its outcome to identify the resulting Bell state and track the required correction.
+3. **Manage errors.** If the noise permits, the endpoints can distill several imperfect pairs into fewer pairs of higher fidelity. Other architectures use error-correcting codes. Each choice changes the required memories, operations, and classical messages. <d-cite key="azuma2023repeaters"></d-cite>
 
-The central obstacle is the **no-cloning theorem**: unknown qubits cannot be copied, so classical signal amplification is off the table. Photons sent through optical fiber are lost _exponentially_ with distance, which rules out any naive long-haul link.
+<figure class="l-body">
+  <img src="/assets/img/quantum_network_how.svg" alt="Three elementary links become one end-to-end pair after two swaps. Distillation is an optional step requiring additional pairs." class="img-fluid rounded" />
+</figure>
 
-The fix is the **quantum repeater**. A long link is broken into short segments, and three primitives are chained together:
+Here is a simple way to see the benefit of waiting. Suppose both links try once per time slot with independent success probability $$p$$. Without storage, simultaneous success takes $$1/p^2$$ slots on average. With perfect memories, even a **sequential** strategy takes only $$2/p$$ slots on average. For $$p=0.01$$, that is 10,000 slots versus 200. This example assumes instantaneous, deterministic swaps and ignores signaling delays. The first pair must remain usable while the second link retries.
 
-- **Entanglement generation.** Neighboring nodes establish short-range entangled pairs.
-- **Entanglement swapping.** A middle node fuses two short pairs into one longer-range pair.
-- **Entanglement distillation.** Many noisy pairs are consumed to produce fewer high-fidelity pairs.
+In 2026, Liu and colleagues showed that remote trapped-ion entanglement over **10 km of spooled fiber** survived longer than the mean time needed to establish it. They also demonstrated device-independent QKD with finite-size analysis at 10 km. Their positive key rate at 101 km was an asymptotic result. These are distinct tests of a single link. A chain adds waiting at multiple nodes and errors from each swap. <d-cite key="liu2026remote"></d-cite>
 
-Stitching repeaters together extends entanglement to continental and ultimately global scales, the substrate of a future **quantum internet**.
+## What can we infer from the endpoints?
 
-<div class="row justify-content-center mt-4">
-    <div class="col-12 col-md-10">
-        <img src="/assets/img/quantum_network_how.svg" alt="Quantum repeater chain showing entanglement generation, swapping, and distillation" class="img-fluid rounded" />
-    </div>
-</div>
+Suppose a star network has three outer nodes. For illustration, each arm applies an independent depolarizing channel that shrinks a qubit’s Bloch vector by a factor $$s_i$$ between zero and one. Assume ideal endpoint operations and that each two-arm path composes the two channels. If $$v_{ij}$$ is the measured shrinkage on that path, then
+
+$$
+v_{ij}=s_i s_j,\qquad
+s_1=\sqrt{\frac{v_{12}v_{13}}{v_{23}}}.
+$$
+
+One path alone cannot tell us which of its two arms is noisy. Three positive path measurements let us solve for all three arms. For example, $$v_{12}=0.72$$, $$v_{13}=0.63$$, and $$v_{23}=0.56$$ give $$s_1=0.90$$. If the denominator is close to zero, even small measurement errors can make that estimate unstable. Unknown preparation or readout errors can also change the equations. **Identifiability** asks whether exact observations determine the unknowns. **Estimation** asks how well finite data can recover them.
 
 ## Where my research fits
 
-The hardware story above leaves a stack of **algorithmic** questions open. Link fidelities are noisy, drift over time, and are never known up front. Repeater memories are scarce. Probes that measure the network consume the resource being measured. My recent work addresses two of these.
+My collaborators and I study three decisions that arise once probes, memories, and successful transmissions all have a cost.
 
-### Quantum routing: finding good entanglement paths under uncertainty
+**Which link or path should we use?** In our path-selection work we ask how many quantum resources are needed to identify the best path with high probability. The algorithm depends on whether we can benchmark individual links or only end-to-end paths. In our 2026 link-selection work, we maximize fidelity among links that meet a minimum success rate. Suppose the two links have success probabilities of 0.95 and 0.10, with fidelities of 0.92 and 0.99. A minimum success probability of 0.20 leaves Alice only the first link. Lower the requirement to 0.05 and the second link becomes the better choice. <d-cite key="wang2025paths,liu2026link"></d-cite>
 
-Even with a working repeater network, _which path_ should you use to connect Alice and Bob? Path fidelity depends on every link, and link fidelities are unknown and time-varying. We cast this as an **online learning** problem: probe paths, observe noisy outcomes, and converge on a near-optimal path while paying as little regret as possible.
+**Which experiment should we run next?** In our Mergecast preprint, we study how to identify internal Pauli channels on general topologies and how to account for state-preparation and measurement errors. Once the model is identifiable, our probe-allocation work uses accumulating estimates to decide which experiments to repeat. We establish guarantees under regularity and concentration conditions and verify them for a quantum bit-flip network. <d-cite key="wang2025mergecast,wang2026probes"></d-cite>
 
-- **[Learning Best Paths in Quantum Networks](https://www.arxiv.org/pdf/2506.12462)** (INFOCOM 2025). An online algorithm for entanglement-path selection with provable regret guarantees under unknown, noisy link fidelities.
-- **[LinkSelFiE: Link Selection and Fidelity Estimation in Quantum Networks](https://ieeexplore.ieee.org/document/10621263)** (INFOCOM 2024). Joint link selection and fidelity estimation as a building block for routing.
+**What changes on a shared fiber?** In our IEEE QCE 2026 study, classical traffic travels alongside the quantum signal or against it. Changing the direction of that traffic gives us extra equations for separating noise contributions. We evaluated the link model on experimental data and the star-network estimators on paths emulated from those measured links. Measuring all arms of a live network would also test how well the model handles simultaneous fluctuations. <d-cite key="wang2026coexistence"></d-cite>
 
-### Quantum network tomography: measuring the network you cannot observe classically
+An independent September 2026 preprint by Wu and colleagues reports ion–photon entanglement over a deployed 2.8 km fiber loop carrying Ethernet and 5G traffic. That experiment tests coexistence on a working link. Our tomography question is how to isolate each link’s contribution to noise when only the endpoints are accessible. <d-cite key="wu2026traffic"></d-cite>
 
-Before you can route well, you need to _know the network_: link fidelities, decoherence rates, error parameters. But every probe consumes entanglement, probes interact in non-trivial ways across shared links, and the measurements themselves are noisy. **Quantum network tomography** asks _what_ can be identified from probe data, and _how_ a limited probe budget should be allocated to learn it as fast as possible.
-
-- **[Quantum Network Tomography for General Topology with SPAM Errors](https://arxiv.org/abs/2511.01074)** (preprint, 2025). Identifies and estimates per-link channel parameters on arbitrary network topologies while accounting for state-preparation and measurement (SPAM) errors.
-- **[Online Optimal Probe Allocation for Quantum Network Tomography](https://arxiv.org/abs/2504.21549)** (QCNC 2026). An online probe-allocation algorithm that matches the offline optimum up to vanishing terms.
-
-Together these threads build toward an **algorithmic foundation for the quantum internet**: how to learn, route, and measure on a network whose physics is unforgiving and whose state is never fully observable. If this interests you, [come build it with me](/#joining-the-lab).
+For a closer look at the hardware behind the waiting-time calculation, see [trapped-ion memories](/blog/2026/trapped-ion-qubits/) and [photonic links](/blog/2026/photonic-qubits/). You can also find [openings in my group](/openings/).

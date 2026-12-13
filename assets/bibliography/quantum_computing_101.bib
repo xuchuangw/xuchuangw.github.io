@@ -1,4 +1,4 @@
-% Bibliography for the "How to Build a Quantum Computer" blog series.
+% Shared references for the hardware series and the two networking primers.
 % One entry per verified source. Keys: lastnameYYYYkeyword. Prefer DOI.
 
 % ---- Foundations ----
@@ -144,7 +144,7 @@
 % ---- Coherence ----
 @article{kjaergaard2020superconducting,
   title   = {Superconducting Qubits: Current State of Play},
-  author  = {Kjaergaard, Morten and Schwartz, Mollie E. and Braum\"uller, Jochen and Krantz, Philip and Wang, Joel I.-J. and Gustavsson, Simon and Oliver, William D.},
+  author  = {Kjaergaard, Morten and Schwartz, Mollie E. and Braumüller, Jochen and Krantz, Philip and Wang, Joel I.-J. and Gustavsson, Simon and Oliver, William D.},
   journal = {Annual Review of Condensed Matter Physics},
   volume  = {11}, pages = {369--395}, year = {2020},
   doi     = {10.1146/annurev-conmatphys-031119-050605}
@@ -187,7 +187,7 @@
 
 % ---- Fault tolerance / error correction ----
 @article{fowler2012surface,
-  title   = {Surface codes: {Towards} practical large-scale quantum computation},
+  title   = {Surface codes: Towards practical large-scale quantum computation},
   author  = {Fowler, Austin G. and Mariantoni, Matteo and Martinis, John M. and Cleland, Andrew N.},
   journal = {Physical Review A},
   volume  = {86}, number = {3}, pages = {032324}, year = {2012},
@@ -227,11 +227,11 @@
 
 @article{molmer1999multiparticle,
   title   = {Multiparticle Entanglement of Hot Trapped Ions},
-  author  = {M{\o}lmer, Klaus and S{\o}rensen, Anders},
+  author  = {Mølmer, Klaus and Sørensen, Anders},
   journal = {Physical Review Letters},
   volume  = {82}, number = {9}, pages = {1835--1838}, year = {1999},
   doi     = {10.1103/PhysRevLett.82.1835},
-  note    = {The M{\o}lmer--S{\o}rensen gate: a bichromatic spin-dependent force entangling ions through a shared mode, insensitive to its thermal occupation. Companion: S{\o}rensen \& M{\o}lmer, Phys. Rev. A 62, 022311 (2000).}
+  note    = {The Mølmer--Sørensen gate: a bichromatic spin-dependent force entangling ions through a shared mode, insensitive to its thermal occupation. Companion: Sørensen \& Mølmer, Phys. Rev. A 62, 022311 (2000).}
 }
 
 @article{monroe1995logicgate,
@@ -254,18 +254,18 @@
 }
 
 @article{smith2025singlequbit,
-  title   = {Single-qubit gates with errors at the $10^{-7}$ level},
-  author  = {Smith, M. C. and Leu, A. D. and Gely, M. and Miyanishi, K. and Lucas, D. M.},
+  title   = {Single-Qubit Gates with Errors at the 10⁻⁷ Level},
+  author  = {Smith, M. C. and Leu, A. D. and Miyanishi, K. and Gely, M. F. and Lucas, D. M.},
   journal = {Physical Review Letters},
-  year    = {2025},
+  volume  = {134}, pages = {230601}, year = {2025},
   doi     = {10.1103/42w2-6ccy},
   note    = {Single-qubit gate error 1.5e-7 (about 1 error in 6.7 million) in microwave-controlled 43Ca+; Lucas group, Oxford. Announced 10 June 2025.}
 }
 
 @article{ionq2025twoqubit,
-  title   = {Trapped-ion two-qubit gates with $>99.99\%$ fidelity without ground-state cooling},
-  author  = {{Oxford Ionics / IonQ}},
-  journal = {arXiv preprint},
+  title   = {Trapped-ion two-qubit gates with >99.99\% fidelity without ground-state cooling},
+  author  = {Hughes, A. C. and Srinivas, R. and Löschnauer, C. M. and Knaack, H. M. and Matt, R. and Ballance, C. J. and Malinowski, M. and Harty, T. P. and Sutherland, R. T.},
+  journal = {arXiv preprint 2510.17286},
   year    = {2025},
   eprint  = {2510.17286},
   archivePrefix = {arXiv},
@@ -419,7 +419,7 @@
 
 @article{barredo2016assembler,
   title        = {An atom-by-atom assembler of defect-free arbitrary two-dimensional atomic arrays},
-  author       = {Barredo, Daniel and de L{\'e}s{\'e}leuc, Sylvain and Lienhard, Vincent and Lahaye, Thierry and Browaeys, Antoine},
+  author       = {Barredo, Daniel and de Léséleuc, Sylvain and Lienhard, Vincent and Lahaye, Thierry and Browaeys, Antoine},
   journal      = {Science},
   volume       = {354},
   number       = {6315},
@@ -432,7 +432,7 @@
 
 @article{jaksch2000fastgates,
   title        = {Fast quantum gates for neutral atoms},
-  author       = {Jaksch, D. and Cirac, J. I. and Zoller, P. and Rolston, S. L. and C{\^o}t{\'e}, R. and Lukin, M. D.},
+  author       = {Jaksch, D. and Cirac, J. I. and Zoller, P. and Rolston, S. L. and Côté, R. and Lukin, M. D.},
   journal      = {Physical Review Letters},
   volume       = {85},
   number       = {10},
@@ -458,7 +458,7 @@
 
 @article{saffman2010rydberg,
   title        = {Quantum information with Rydberg atoms},
-  author       = {Saffman, M. and Walker, T. G. and M{\o}lmer, K.},
+  author       = {Saffman, M. and Walker, T. G. and Mølmer, K.},
   journal      = {Reviews of Modern Physics},
   volume       = {82},
   number       = {3},
@@ -499,18 +499,19 @@
   title        = {A fault-tolerant neutral-atom architecture for universal quantum computation},
   author       = {Bluvstein, Dolev and Geim, Alexandra A. and others},
   journal      = {Nature},
-  year         = {2025},
+  volume       = {649}, pages = {39--46}, year = {2026},
   doi          = {10.1038/s41586-025-09848-5},
   note         = {Integrated fault-tolerant architecture on up to 448 atoms: surface codes pushed below threshold (logical error reduced 2.14x from distance 3 to 5), a high-rate [[16,6,4]] qLDPC code, and universal logic via transversal teleportation with [[15,1,3]] color codes. Published online 10 November 2025; companion arXiv:2506.20661.},
   url          = {https://doi.org/10.1038/s41586-025-09848-5}
 }
 
 @article{manetsch2025tweezer,
-  title        = {A tweezer array with 6100 highly coherent atomic qubits},
+  title        = {A tweezer array with 6,100 highly coherent atomic qubits},
   author       = {Manetsch, Hannah J. and Nomura, Gyohei and Bataille, Elie and Lv, Xudong and Leung, Kon H. and Endres, Manuel},
   journal      = {Nature},
   volume       = {647},
   number       = {8088},
+  pages        = {60--67},
   year         = {2025},
   doi          = {10.1038/s41586-025-09641-4},
   note         = {Cesium tweezer array of 6,100 atoms in ~12,000 sites; record 12.6(1) s hyperfine coherence, 23 min trapping lifetime, imaging survival 99.98952\% and fidelity >99.99\%. A register/memory demonstration -- entangling gates not run across all atoms. Companion arXiv:2403.12021.},
@@ -532,7 +533,7 @@
 
 @article{covey2025telecom,
   title        = {Parallelized telecom quantum networking with a ytterbium-171 atom array},
-  author       = {Li, Wenjun and Covey, Jacob P. and others},
+  author       = {Li, Lintao and Hu, Xiye and Jia, Zhubing and others},
   journal      = {Nature Physics},
   volume       = {21},
   pages        = {1826--1833},
@@ -584,7 +585,7 @@
 % ---- Neutral-atom: CZ gate protocol, erasure conversion, enhanced loading (round-1 additions) ----
 @article{levine2019parallel,
   title        = {Parallel Implementation of High-Fidelity Multiqubit Gates with Neutral Atoms},
-  author       = {Levine, Harry and Keesling, Alexander and Semeghini, Giulia and Omran, Ahmed and Wang, Tout T. and Ebadi, Sepehr and Bernien, Hannes and Greiner, Markus and Vuleti{\'c}, Vladan and Pichler, Hannes and Lukin, Mikhail D.},
+  author       = {Levine, Harry and Keesling, Alexander and Semeghini, Giulia and Omran, Ahmed and Wang, Tout T. and Ebadi, Sepehr and Bernien, Hannes and Greiner, Markus and Vuletić, Vladan and Pichler, Hannes and Lukin, Mikhail D.},
   journal      = {Physical Review Letters},
   volume       = {123}, number = {17}, pages = {170503}, year = {2019},
   doi          = {10.1103/PhysRevLett.123.170503},
@@ -662,7 +663,7 @@
 
 @article{calsamiglia2001bellanalyzer,
   title   = {Maximum efficiency of a linear-optical Bell-state analyzer},
-  author  = {Calsamiglia, J. and L{\"u}tkenhaus, N.},
+  author  = {Calsamiglia, J. and Lütkenhaus, N.},
   journal = {Applied Physics B},
   volume  = {72}, number = {1}, pages = {67--71}, year = {2001},
   doi     = {10.1007/s003400000484},
@@ -671,7 +672,7 @@
 
 @article{bartolucci2023fusion,
   title   = {Fusion-based quantum computation},
-  author  = {Bartolucci, Sara and Birchall, Patrick and Bomb{\'\i}n, Hector and Cable, Hugo and Dawson, Chris and Gimeno-Segovia, Mercedes and Johnston, Eric and Kieling, Konrad and Nickerson, Naomi and Pant, Mihir and Pastawski, Fernando and Rudolph, Terry and Sparrow, Chris},
+  author  = {Bartolucci, Sara and Birchall, Patrick and Bombín, Hector and Cable, Hugo and Dawson, Chris and Gimeno-Segovia, Mercedes and Johnston, Eric and Kieling, Konrad and Nickerson, Naomi and Pant, Mihir and Pastawski, Fernando and Rudolph, Terry and Sparrow, Chris},
   journal = {Nature Communications},
   volume  = {14}, number = {1}, pages = {912}, year = {2023},
   doi     = {10.1038/s41467-023-36493-1},
@@ -709,7 +710,7 @@
   title   = {Gaussian boson sampling with 1,024 squeezed states in 8,176 modes},
   author  = {Liu, Hua-Liang and others},
   journal = {Nature},
-  year    = {2026},
+  volume  = {653}, pages = {687--692}, year = {2026},
   doi     = {10.1038/s41586-026-10523-6},
   note    = {Jiuzhang 4.0: 1,024 squeezed states in an 8,176-mode circuit, detection events up to 3,050 photons; one sample in 25.6 us vs >10^42 yr by the best classical (matrix-product-state) method, and explicitly benchmarked to withstand loss-based spoofing. Published 13 May 2026; arXiv:2508.09092. USTC.}
 }
@@ -734,7 +735,7 @@
 
 @article{tomm2021singlephoton,
   title   = {A bright and fast source of coherent single photons},
-  author  = {Tomm, Natasha and Javadi, Alisa and Antoniadis, Nadia O. and Najer, Daniel and L{\"o}bl, Matthias C. and Korsch, Alexander R. and Schott, R{\"u}diger and Valentin, Sascha R. and Wieck, Andreas D. and Ludwig, Arne and Warburton, Richard J.},
+  author  = {Tomm, Natasha and Javadi, Alisa and Antoniadis, Nadia O. and Najer, Daniel and L{\"o}bl, Matthias C. and Korsch, Alexander R. and Schott, Rüdiger and Valentin, Sascha R. and Wieck, Andreas D. and Ludwig, Arne and Warburton, Richard J.},
   journal = {Nature Nanotechnology},
   volume  = {16}, number = {4}, pages = {399--403}, year = {2021},
   doi     = {10.1038/s41565-020-00831-x},
@@ -829,7 +830,7 @@
 
 @article{camenzind2022hole,
   title   = {A hole spin qubit in a fin field-effect transistor above 4 kelvin},
-  author  = {Camenzind, Leon C. and Geyer, Simon and Fuhrer, Andreas and Warburton, Richard J. and Zumb{\"u}hl, Dominik M. and Kuhlmann, Andreas V.},
+  author  = {Camenzind, Leon C. and Geyer, Simon and Fuhrer, Andreas and Warburton, Richard J. and Zumbühl, Dominik M. and Kuhlmann, Andreas V.},
   journal = {Nature Electronics},
   volume  = {5}, number = {3}, pages = {178--183}, year = {2022},
   doi     = {10.1038/s41928-022-00722-0}
@@ -868,7 +869,7 @@
   author  = {Kitaev, A. Yu.},
   journal = {Physics-Uspekhi},
   volume  = {44}, number = {10S}, pages = {131--136}, year = {2001},
-  doi     = {10.48550/arXiv.cond-mat/0010440}
+  doi     = {10.1070/1063-7869/44/10S/S29}
 }
 
 @article{zhang2018quantized,
@@ -890,8 +891,8 @@
 }
 
 @article{aghaee2023topogap,
-  title   = {{InAs-Al} hybrid devices passing the topological gap protocol},
-  author  = {{Microsoft Quantum}},
+  title   = {InAs-Al hybrid devices passing the topological gap protocol},
+  author  = {Aghaee, Morteza and others},
   journal = {Physical Review B},
   volume  = {107}, number = {24}, pages = {245423}, year = {2023},
   doi     = {10.1103/PhysRevB.107.245423},
@@ -899,8 +900,8 @@
 }
 
 @article{microsoft2025parity,
-  title   = {Interferometric single-shot parity measurement in {InAs--Al} hybrid devices},
-  author  = {{Microsoft Quantum}},
+  title   = {Interferometric single-shot parity measurement in InAs–Al hybrid devices},
+  author  = {{Microsoft Azure Quantum}},
   journal = {Nature},
   volume  = {638}, number = {8051}, pages = {651--655}, year = {2025},
   doi     = {10.1038/s41586-024-08445-2},
@@ -938,7 +939,7 @@
 
 @article{hensen2015loopholefree,
   title   = {Loophole-free Bell inequality violation using electron spins separated by 1.3 kilometres},
-  author  = {Hensen, B. and Bernien, H. and Dr{\'e}au, A. E. and Reiserer, A. and Kalb, N. and Blok, M. S. and Ruitenberg, J. and Vermeulen, R. F. L. and Schouten, R. N. and Abell{\'a}n, C. and others},
+  author  = {Hensen, B. and Bernien, H. and Dréau, A. E. and Reiserer, A. and Kalb, N. and Blok, M. S. and Ruitenberg, J. and Vermeulen, R. F. L. and Schouten, R. N. and Abell{\'a}n, C. and others},
   journal = {Nature},
   volume  = {526}, number = {7575}, pages = {682--686}, year = {2015},
   doi     = {10.1038/nature15759}
@@ -1036,7 +1037,7 @@
   author  = {DiVincenzo, David P.},
   journal = {Fortschritte der Physik},
   volume  = {48}, number = {9-11}, pages = {771--783}, year = {2000},
-  doi     = {10.1002/1521-3978(200009)48:9/11%3C771::AID-PROP771%3E3.0.CO;2-E}
+  url     = {https://arxiv.org/abs/quant-ph/0002077}
 }
 
 @article{wehner2018internet,
@@ -1045,4 +1046,481 @@
   journal = {Science},
   volume  = {362}, number = {6412}, pages = {eaam9288}, year = {2018},
   doi     = {10.1126/science.aam9288}
+}
+
+
+% ---- Quantum networking and measurement ----
+
+@article{wootters1982cloning,
+  title      = {A single quantum cannot be cloned},
+  author     = {Wootters, W. K. and Zurek, W. H.},
+  journal    = {Nature},
+  volume     = {299},
+  pages      = {802--803},
+  year       = {1982},
+  doi        = {10.1038/299802a0}
+}
+
+@article{bennett1993teleport,
+  title      = {Teleporting an unknown quantum state via dual classical and Einstein-Podolsky-Rosen channels},
+  author     = {Bennett, Charles H. and Brassard, Gilles and Crépeau, Claude and Jozsa, Richard and Peres, Asher and Wootters, William K.},
+  journal    = {Physical Review Letters},
+  volume     = {70},
+  pages      = {1895--1899},
+  year       = {1993},
+  doi        = {10.1103/PhysRevLett.70.1895}
+}
+
+@article{azuma2023repeaters,
+  title      = {Quantum repeaters: From quantum networks to the quantum internet},
+  author     = {Azuma, Koji and Economou, Sophia E. and Elkouss, David and Hilaire, Paul and Jiang, Liang and Lo, Hoi-Kwong and Tzitrin, Ilan},
+  journal    = {Reviews of Modern Physics},
+  volume     = {95},
+  pages      = {045006},
+  year       = {2023},
+  doi        = {10.1103/RevModPhys.95.045006}
+}
+
+@article{scarani2009security,
+  title      = {The security of practical quantum key distribution},
+  author     = {Scarani, Valerio and Bechmann-Pasquinucci, Helle and Cerf, Nicolas J. and Dušek, Miloslav and Lütkenhaus, Norbert and Peev, Momtchil},
+  journal    = {Reviews of Modern Physics},
+  volume     = {81},
+  pages      = {1301},
+  year       = {2009},
+  doi        = {10.1103/RevModPhys.81.1301}
+}
+
+@article{tupkary2026qkd,
+  title      = {Security proofs for practical QKD: Variations, techniques, gaps, and limitations},
+  author     = {Tupkary, Devashish and Tan, Ernest Y.-Z. and Nahar, Shlok and Kamin, Lars and Lütkenhaus, Norbert},
+  journal    = {Reviews of Modern Physics},
+  volume     = {98},
+  pages      = {035003},
+  year       = {2026},
+  doi        = {10.1103/28rs-frmw}
+}
+
+@article{nichol2022clocks,
+  title      = {An elementary quantum network of entangled optical atomic clocks},
+  author     = {Nichol, B. C. and Srinivas, R. and Nadlinger, D. P. and others},
+  journal    = {Nature},
+  volume     = {609},
+  pages      = {689--694},
+  year       = {2022},
+  doi        = {10.1038/s41586-022-05088-z}
+}
+
+@article{main2025distributed,
+  title      = {Distributed quantum computing across an optical network link},
+  author     = {Main, D. and Drmota, P. and Nadlinger, D. P. and others},
+  journal    = {Nature},
+  volume     = {638},
+  pages      = {383--388},
+  year       = {2025},
+  doi        = {10.1038/s41586-024-08404-x}
+}
+
+@article{liu2026remote,
+  title      = {Long-lived remote ion–ion entanglement for scalable quantum repeaters},
+  author     = {Liu, Wen-Zhao and Zhou, Ya-Bin and Chen, Jiu-Peng and others},
+  journal    = {Nature},
+  volume     = {652},
+  pages      = {51--57},
+  year       = {2026},
+  doi        = {10.1038/s41586-026-10177-4}
+}
+
+@inproceedings{wang2025paths,
+  title      = {Learning Best Paths in Quantum Networks},
+  author     = {Wang, Xuchuang and Liu, Maoli and Liu, Xutong and Li, Zhuohua and Hajiesmaili, Mohammad and Lui, John C. S. and Towsley, Don},
+  booktitle  = {IEEE INFOCOM},
+  year       = {2025},
+  doi        = {10.1109/INFOCOM55648.2025.11044499},
+  url        = {https://arxiv.org/abs/2506.12462}
+}
+
+@article{liu2026link,
+  title      = {Efficient Quantum Link Selection and Fidelity Estimation Under Success Rate Constraints},
+  author     = {Liu, Maoli and Li, Zhuohua and Wang, Xuchuang and Lui, John C. S.},
+  journal    = {IEEE Transactions on Networking},
+  year       = {2026},
+  doi        = {10.1109/TON.2026.3730646}
+}
+
+@article{wang2025mergecast,
+  title      = {Quantum Network Tomography for General Topology with SPAM Errors},
+  author     = {Wang, Xuchuang and Guedes de Andrade, Matheus and Avis, Guus and Chen, Yu-Zhen Janice and Hajiesmaili, Mohammad and Towsley, Don},
+  journal    = {arXiv preprint 2511.01074},
+  year       = {2025},
+  url        = {https://arxiv.org/abs/2511.01074}
+}
+
+@inproceedings{wang2026probes,
+  title      = {Online Optimal Probe Allocation for Quantum Network Tomography},
+  author     = {Wang, Xuchuang and Chen, Yu-Zhen Janice and Guedes de Andrade, Matheus and Hajiesmaili, Mohammad and Lui, John C. S. and He, Ting and Towsley, Don},
+  booktitle  = {IEEE QCNC},
+  pages      = {11--18},
+  year       = {2026},
+  doi        = {10.1109/QCNC69040.2026.00012}
+}
+
+@inproceedings{wang2026coexistence,
+  title      = {Quantum-Classical Coexistence Network Tomography},
+  author     = {Wang, Xuchuang and Chapman, Joseph C. and Ramaswamy, Aneesh and Guedes de Andrade, Matheus and Chen, Yu-Zhen Janice and Lukens, Joseph M. and Vardoyan, Gayane and Towsley, Don},
+  booktitle  = {IEEE QCE, arXiv:2608.09364},
+  year       = {2026},
+  url        = {https://arxiv.org/abs/2608.09364}
+}
+
+
+% ---- Cooperative learning and agentic networks ----
+
+@book{lattimore2020bandits,
+  title      = {Bandit Algorithms},
+  author     = {Lattimore, Tor and Szepesvári, Csaba},
+  publisher  = {Cambridge University Press},
+  year       = {2020},
+  doi        = {10.1017/9781108571401}
+}
+
+@inproceedings{wang2022shareable,
+  title      = {Multiple-Play Stochastic Bandits with Shareable Finite-Capacity Arms},
+  author     = {Wang, Xuchuang and Xie, Hong and Lui, John C. S.},
+  booktitle  = {Proceedings of ICML, PMLR},
+  volume     = {162},
+  pages      = {23181--23212},
+  year       = {2022},
+  url        = {https://proceedings.mlr.press/v162/wang22af.html}
+}
+
+@inproceedings{chen2023demand,
+  title      = {On-Demand Communication for Asynchronous Multi-Agent Bandits},
+  author     = {Chen, Yu-Zhen Janice and Yang, Lin and Wang, Xuchuang and Liu, Xutong and Hajiesmaili, Mohammad and Lui, John C. S. and Towsley, Don},
+  booktitle  = {Proceedings of AISTATS, PMLR},
+  volume     = {206},
+  pages      = {3903--3930},
+  year       = {2023},
+  url        = {https://proceedings.mlr.press/v206/chen23c.html}
+}
+
+@inproceedings{wang2025async,
+  title      = {Asynchronous Multi-Agent Bandits: Fully Distributed vs. Leader-Coordinated Algorithms},
+  author     = {Wang, Xuchuang and Chen, Yu-Zhen Janice and Yang, Lin and Liu, Xutong and Hajiesmaili, Mohammad and Towsley, Don and Lui, John C. S.},
+  booktitle  = {Proceedings of the ACM on Measurement and Analysis of Computing Systems},
+  volume     = {9},
+  year       = {2025},
+  doi        = {10.1145/3711696}
+}
+
+@inproceedings{zhang2025bits,
+  title      = {Federated Multi-armed Bandits with Efficient Bit-Level Communications},
+  author     = {Zhang, Haoran and Xu, Yang and Wang, Xuchuang and Chen, Hao-Xu and Qiu, Hao and Yang, Lin F. and Gao, Yang},
+  booktitle  = {NeurIPS},
+  volume     = {38},
+  year       = {2025},
+  url        = {https://proceedings.neurips.cc/paper_files/paper/2025/hash/e47f66608282428a17304176e5445023-Abstract-Conference.html}
+}
+
+@article{xu2026clusters,
+  title      = {Heterogeneous Multi-agent Multi-armed Bandit on Stochastic Block Models},
+  author     = {Xu, Mengfan and Shan, Liren and Ghaffari, Fatemeh and Wang, Xuchuang and Liu, Xutong and Hajiesmaili, Mohammad},
+  journal    = {ACM SIGMETRICS Performance Evaluation Review},
+  volume     = {54},
+  pages      = {7--9},
+  year       = {2026},
+  doi        = {10.1145/3820171.3806887}
+}
+
+@article{yang2026cooperation,
+  title      = {Cooperative Bandit Algorithms With Optimal Regret and Communication Costs},
+  author     = {Yang, Lin and Wang, Xuchuang and Chen, Hao-Xu and Hajiesmaili, Mohammad and Zhang, Lijun and Lui, John C. S. and Towsley, Don},
+  journal    = {IEEE Transactions on Networking},
+  volume     = {34},
+  pages      = {3609--3624},
+  year       = {2026},
+  doi        = {10.1109/TON.2026.3662342}
+}
+
+@inproceedings{dai2026maco,
+  title      = {A Multi-Agent Conversational Bandit Approach to Online Evaluation and Selection of User-Aligned LLM Responses},
+  author     = {Dai, Xiangxiang and Xie, Yuejin and Liu, Maoli and Wang, Xuchuang and Li, Zhuohua and Wang, Huanyu and Lui, John C. S.},
+  booktitle  = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year       = {2026},
+  volume     = {40}, number = {44}, pages = {37323--37331},
+  doi        = {10.1609/aaai.v40i44.41064}
+}
+
+@inproceedings{cemri2025failures,
+  title      = {Why Do Multi-Agent LLM Systems Fail?},
+  author     = {Cemri, Mert and Pan, Melissa Z. and Yang, Shuyi and others},
+  booktitle  = {NeurIPS Datasets and Benchmarks},
+  volume     = {38},
+  year       = {2025},
+  doi        = {10.52202/085713-4082},
+  url        = {https://proceedings.neurips.cc/paper_files/paper/2025/hash/b1041e52d3be19f0a9bc491657488e4a-Abstract-Datasets_and_Benchmarks_Track.html}
+}
+
+@article{kim2025scaling,
+  title      = {Towards a Science of Scaling Agent Systems},
+  author     = {Kim, Yubin and Gu, Ken and Park, Chanwoo and others},
+  journal    = {arXiv preprint 2512.08296},
+  year       = {2025},
+  url        = {https://arxiv.org/abs/2512.08296}
+}
+
+@article{yang2026dualcontrol,
+  title      = {Does Multi-Agent Collaboration Pay When Agents Serve Users? Testing Agent Scaling in Dual-Control Settings},
+  author     = {Yang, Ethan and Shi, Xiangcheng},
+  journal    = {arXiv preprint 2610.27655},
+  year       = {2026},
+  url        = {https://arxiv.org/abs/2610.27655}
+}
+
+
+% ---- Superconducting circuits and logical operations ----
+
+@article{blais2021circuit,
+  title      = {Circuit quantum electrodynamics},
+  author     = {Blais, Alexandre and Grimsmo, Arne L. and Girvin, S. M. and Wallraff, Andreas},
+  journal    = {Reviews of Modern Physics},
+  volume     = {93},
+  pages      = {025005},
+  year       = {2021},
+  doi        = {10.1103/RevModPhys.93.025005}
+}
+
+@article{harper2026phoenix,
+  title      = {Entangled logical qubits on a superconducting quantum processor},
+  author     = {Harper, Robin and Kolesnikow, Xanda C. and McLauchlan, Campbell K. and Nixon, Georgia M. and Bartlett, Stephen D. and Brown, Benjamin J.},
+  journal    = {arXiv preprint 2610.32347},
+  year       = {2026},
+  url        = {https://arxiv.org/abs/2610.32347}
+}
+
+@article{google2026temporal,
+  title      = {Resolving and Suppressing Temporally Correlated Noise in Quantum Error Correction},
+  author     = {{Google Quantum AI and Collaborators}},
+  journal    = {arXiv preprint 2611.21578},
+  year       = {2026},
+  url        = {https://arxiv.org/abs/2611.21578}
+}
+
+
+% ---- Ion control and interconnects ----
+
+@article{haffner2008ions,
+  title      = {Quantum computing with trapped ions},
+  author     = {Häffner, H. and Roos, C. F. and Blatt, R.},
+  journal    = {Physics Reports},
+  volume     = {469},
+  pages      = {155--203},
+  year       = {2008},
+  doi        = {10.1016/j.physrep.2008.09.003}
+}
+
+@article{baldwin2020subspace,
+  title      = {Subspace benchmarking high-fidelity entangling operations with trapped ions},
+  author     = {Baldwin, C. H. and Bjork, B. J. and Gaebler, J. P. and Hayes, D. and Stack, D.},
+  journal    = {Physical Review Research},
+  volume     = {2},
+  pages      = {013317},
+  year       = {2020},
+  doi        = {10.1103/PhysRevResearch.2.013317}
+}
+
+@article{kreuter2004lifetime,
+  title      = {Spontaneous Emission Lifetime of a Single Trapped Ca⁺ Ion in a High Finesse Cavity},
+  author     = {Kreuter, A. and Becher, C. and Lancaster, G. P. T. and others},
+  journal    = {Physical Review Letters},
+  volume     = {92},
+  pages      = {203002},
+  year       = {2004},
+  doi        = {10.1103/PhysRevLett.92.203002}
+}
+
+@article{sorensen2000thermal,
+  title      = {Entanglement and quantum computation with ions in thermal motion},
+  author     = {Sørensen, Anders and Mølmer, Klaus},
+  journal    = {Physical Review A},
+  volume     = {62},
+  pages      = {022311},
+  year       = {2000},
+  doi        = {10.1103/PhysRevA.62.022311}
+}
+
+@article{ransford2026helios,
+  title      = {A 98-qubit trapped-ion quantum computer with all-to-all connectivity},
+  author     = {Ransford, Anthony and Allman, M. S. and Arkinstall, Jake and others},
+  journal    = {Nature},
+  volume     = {655},
+  pages      = {81--86},
+  year       = {2026},
+  doi        = {10.1038/s41586-026-10676-4}
+}
+
+@article{debry2026spincat,
+  title      = {Error-tolerant gate set for single-ion logical qubits},
+  author     = {DeBry, Kyle and Valdes Martinez, Agustin and Plocki, Alexandra and others},
+  journal    = {arXiv preprint 2611.40935},
+  year       = {2026},
+  url        = {https://arxiv.org/abs/2611.40935}
+}
+
+@article{fabitha2026repeater,
+  title      = {Trapped-ion-based quantum repeater node across a 17 km metropolitan fiber},
+  author     = {Fabitha, K. and Runggaldier, T. and Winkler, A. and Bernecker, F. and Bate, J. and Canteri, M. and Helgert, J. and Northup, T. E. and Krutyanskiy, V. and Lanyon, B. P.},
+  journal    = {arXiv preprint 2610.27854},
+  year       = {2026},
+  url        = {https://arxiv.org/abs/2610.27854}
+}
+
+@article{wu2026traffic,
+  title      = {Trapped Ion Quantum Networking and Telecommunications Coexisting on One Fiber},
+  author     = {Wu, Denton and Han, Mingzhe and Wang, Zehao and Ferrari, Ana Luiza and Zalewski, Mika and Xie, Yuanheng and Chen, Tingjun and Linke, Norbert},
+  journal    = {arXiv preprint 2609.06387},
+  year       = {2026},
+  url        = {https://arxiv.org/abs/2609.06387}
+}
+
+
+% ---- Neutral atoms and photonics ----
+
+@article{grimm2000traps,
+  title      = {Optical Dipole Traps for Neutral Atoms},
+  author     = {Grimm, Rudolf and Weidemüller, Matthias and Ovchinnikov, Yurii B.},
+  journal    = {Advances in Atomic, Molecular, and Optical Physics},
+  volume     = {42},
+  pages      = {95--170},
+  year       = {2000},
+  url        = {https://www.nist.gov/publications/optical-dipole-traps-neutral-atoms}
+}
+
+@article{bluvstein2022transport,
+  title      = {A quantum processor based on coherent transport of entangled atom arrays},
+  author     = {Bluvstein, Dolev and Levine, Harry and Semeghini, Giulia and others},
+  journal    = {Nature},
+  volume     = {604},
+  pages      = {451--456},
+  year       = {2022},
+  doi        = {10.1038/s41586-022-04592-6}
+}
+
+@article{evered2026nonlocal,
+  title      = {High-fidelity entangling gates and nonlocal circuits with neutral atoms},
+  author     = {Evered, Simon J. and Xu, Muqing and Li, Sophie H. and Geim, Alexandra A. and Bonilla Ataides, J. Pablo and Kalinowski, Marcin and Bluvstein, Dolev and Maskara, Nishad and Kokail, Christian and Greiner, Markus and Vuletić, Vladan and Lukin, Mikhail D.},
+  journal    = {Science},
+  volume     = {394},
+  pages      = {197--201},
+  year       = {2026},
+  doi        = {10.1126/science.aei1312}
+}
+
+@article{cole2026iqp,
+  title      = {Logical IQP circuits with in-place entangling gates on a neutral atom quantum processor},
+  author     = {Cole, Daniel C. and Novakoski, Ely and Rines, Rich and others},
+  journal    = {arXiv preprint 2612.14493},
+  year       = {2026},
+  url        = {https://arxiv.org/abs/2612.14493}
+}
+
+@article{larsen2025gkp,
+  title      = {Integrated photonic source of Gottesman–Kitaev–Preskill qubits},
+  author     = {Larsen, M. V. and Bourassa, J. E. and Kocsis, S. and others},
+  journal    = {Nature},
+  volume     = {642},
+  pages      = {587--591},
+  year       = {2025},
+  doi        = {10.1038/s41586-025-09044-5}
+}
+
+@article{hakem2026fusion,
+  title      = {Performance of Fusion-Based Quantum Computing with Imperfect Photon Indistinguishability},
+  author     = {Hakem, Katia and de Gliniasty, Grégoire and Shettell, Nathan and Hilaire, Paul and Wein, Stephen C.},
+  journal    = {arXiv preprint 2611.23083},
+  year       = {2026},
+  url        = {https://arxiv.org/abs/2611.23083}
+}
+
+@article{thiel2026wafer,
+  title      = {Wafer-scale III–V-on-silicon nitride quantum photonic platform},
+  author     = {Thiel, Lillian and Shen, Boqiang and Venneberg, Jasper R. and others},
+  journal    = {Nature},
+  year       = {2026},
+  doi        = {10.1038/s41586-026-11355-0}
+}
+
+
+% ---- Semiconductor spins, topological devices, and defects ----
+
+@article{burkard2023spin,
+  title      = {Semiconductor spin qubits},
+  author     = {Burkard, Guido and Ladd, Thaddeus D. and Pan, Andrew and Nichol, John M. and Petta, Jason R.},
+  journal    = {Reviews of Modern Physics},
+  volume     = {95},
+  pages      = {025003},
+  year       = {2023},
+  doi        = {10.1103/RevModPhys.95.025003}
+}
+
+@article{matsumoto2026mobile,
+  title      = {Two-qubit logic and teleportation with mobile spin qubits in silicon},
+  author     = {Matsumoto, Y. and De Smet, M. and Tryputen, L. and others},
+  journal    = {Nature},
+  volume     = {653},
+  pages      = {391--397},
+  year       = {2026},
+  doi        = {10.1038/s41586-026-10423-9}
+}
+
+@article{zhang2026silicon,
+  title      = {Universal logical operations in a silicon quantum processor},
+  author     = {Zhang, Chunhui and Xu, Feng and Zhang, Shihang and others},
+  journal    = {Nature Nanotechnology},
+  year       = {2026},
+  doi        = {10.1038/s41565-026-02140-1}
+}
+
+@article{ademi2026registers,
+  title      = {Distributing entanglement between semiconductor qubit registers using a shared-control shuttling link},
+  author     = {Ademi, Zarije and Bassi, Marion and Yu, Cécile X. and others},
+  journal    = {Nature Nanotechnology},
+  year       = {2026},
+  doi        = {10.1038/s41565-026-02319-6}
+}
+
+@article{hassler2014majorana,
+  title      = {Majorana Qubits},
+  author     = {Hassler, Fabian},
+  journal    = {IFF Spring School lecture notes, arXiv:1404.0897},
+  year       = {2014},
+  url        = {https://arxiv.org/abs/1404.0897}
+}
+
+@article{aghaee2026tetron,
+  title      = {Distinct lifetimes for X and Z loop measurements in a Majorana tetron device},
+  author     = {Aghaee, Morteza and Alam, Zulfi and Andersen, Rikke and others},
+  journal    = {Physical Review A},
+  year       = {2026},
+  doi        = {10.1103/cx4w-lxx1}
+}
+
+@article{microsoft2026reply,
+  title      = {Reply to: On the robustness of topological gap detection via transport},
+  author     = {{Microsoft Quantum}},
+  journal    = {Nature},
+  volume     = {654},
+  pages      = {E27--E28},
+  year       = {2026},
+  doi        = {10.1038/s41586-026-10568-7}
+}
+
+@article{doherty2013nv,
+  title      = {The nitrogen-vacancy colour centre in diamond},
+  author     = {Doherty, Marcus W. and Manson, Neil B. and Delaney, Paul and Jelezko, Fedor and Wrachtrup, Jörg and Hollenberg, Lloyd C. L.},
+  journal    = {Physics Reports},
+  volume     = {528},
+  pages      = {1--45},
+  year       = {2013},
+  doi        = {10.1016/j.physrep.2013.02.001}
 }
