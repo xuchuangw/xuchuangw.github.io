@@ -4,7 +4,7 @@
 
   <!-- Title -->
   <text x="400" y="36" fill="#0f172a" font-size="20" text-anchor="middle" font-weight="700">Why quantum networks?</text>
-  <text x="400" y="58" fill="#64748b" font-size="13" text-anchor="middle">Three flagship applications drive the field.</text>
+  <text x="400" y="58" fill="#64748b" font-size="13" text-anchor="middle">Three applications of quantum communication</text>
 
   <!-- =========================== Card 1: Distributed Quantum Computing =========================== -->
   <g>
@@ -34,10 +34,10 @@
     <text x="150" y="260" fill="#1e1b4b" font-size="15" text-anchor="middle" font-weight="700">Distributed</text>
     <text x="150" y="280" fill="#1e1b4b" font-size="15" text-anchor="middle" font-weight="700">quantum computing</text>
 
-    <text x="150" y="310" fill="#475569" font-size="12" text-anchor="middle">Link many small QPUs into</text>
-    <text x="150" y="328" fill="#475569" font-size="12" text-anchor="middle">one large virtual machine —</text>
-    <text x="150" y="346" fill="#475569" font-size="12" text-anchor="middle">a scalable path to</text>
-    <text x="150" y="364" fill="#475569" font-size="12" text-anchor="middle">fault-tolerant computation.</text>
+    <text x="150" y="310" fill="#475569" font-size="12" text-anchor="middle">Use shared entanglement</text>
+    <text x="150" y="328" fill="#475569" font-size="12" text-anchor="middle">to perform a gate between</text>
+    <text x="150" y="346" fill="#475569" font-size="12" text-anchor="middle">qubits in separate</text>
+    <text x="150" y="364" fill="#475569" font-size="12" text-anchor="middle">processing modules.</text>
 
     <text x="150" y="390" fill="#7c3aed" font-size="11" text-anchor="middle" font-weight="600" letter-spacing="0.5">SCALE</text>
   </g>
@@ -70,10 +70,10 @@
     <text x="400" y="260" fill="#083344" font-size="15" text-anchor="middle" font-weight="700">Distributed</text>
     <text x="400" y="280" fill="#083344" font-size="15" text-anchor="middle" font-weight="700">quantum sensing</text>
 
-    <text x="400" y="310" fill="#475569" font-size="12" text-anchor="middle">Entangled sensor arrays</text>
-    <text x="400" y="328" fill="#475569" font-size="12" text-anchor="middle">achieve precision past the</text>
-    <text x="400" y="346" fill="#475569" font-size="12" text-anchor="middle">shot-noise limit — for clocks,</text>
-    <text x="400" y="364" fill="#475569" font-size="12" text-anchor="middle">telescopes, dark-matter searches.</text>
+    <text x="400" y="310" fill="#475569" font-size="12" text-anchor="middle">Entangled clocks can</text>
+    <text x="400" y="328" fill="#475569" font-size="12" text-anchor="middle">resolve smaller frequency</text>
+    <text x="400" y="346" fill="#475569" font-size="12" text-anchor="middle">differences under suitable</text>
+    <text x="400" y="364" fill="#475569" font-size="12" text-anchor="middle">noise conditions.</text>
 
     <text x="400" y="390" fill="#0891b2" font-size="11" text-anchor="middle" font-weight="600" letter-spacing="0.5">PRECISION</text>
   </g>
@@ -109,10 +109,10 @@
     <text x="650" y="260" fill="#064e3b" font-size="15" text-anchor="middle" font-weight="700">Quantum key</text>
     <text x="650" y="280" fill="#064e3b" font-size="15" text-anchor="middle" font-weight="700">distribution (QKD)</text>
 
-    <text x="650" y="310" fill="#475569" font-size="12" text-anchor="middle">Generate a shared key whose</text>
-    <text x="650" y="328" fill="#475569" font-size="12" text-anchor="middle">security rests on physics —</text>
-    <text x="650" y="346" fill="#475569" font-size="12" text-anchor="middle">any eavesdropper is</text>
-    <text x="650" y="364" fill="#475569" font-size="12" text-anchor="middle">forced to leave a trace.</text>
+    <text x="650" y="310" fill="#475569" font-size="12" text-anchor="middle">Bound information leakage</text>
+    <text x="650" y="328" fill="#475569" font-size="12" text-anchor="middle">from measured statistics</text>
+    <text x="650" y="346" fill="#475569" font-size="12" text-anchor="middle">under an explicit model</text>
+    <text x="650" y="364" fill="#475569" font-size="12" text-anchor="middle">or abort the protocol.</text>
 
     <text x="650" y="390" fill="#059669" font-size="11" text-anchor="middle" font-weight="600" letter-spacing="0.5">SECURITY</text>
   </g>

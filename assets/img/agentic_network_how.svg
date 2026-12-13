@@ -10,7 +10,7 @@
 
   <!-- Title -->
   <text x="400" y="34" fill="#0f172a" font-size="20" text-anchor="middle" font-weight="700">How do agentic networks work?</text>
-  <text x="400" y="56" fill="#64748b" font-size="13" text-anchor="middle">Agents see partial, noisy local feedback, then communicate selectively, aggregate, and stay robust.</text>
+  <text x="400" y="56" fill="#64748b" font-size="13" text-anchor="middle">Agents share selected observations and evaluate the cost of cooperation.</text>
 
   <!-- ======================== TOP ROW: agents with partial, noisy local feedback ======================== -->
   <text x="60" y="92" fill="#334155" font-size="12" font-weight="600">Start: partial, noisy local feedback</text>
@@ -64,7 +64,7 @@
 
     <line x1="400" y1="180" x2="400" y2="206" stroke="#475569" stroke-width="2" marker-end="url(#arrowDown)"/>
     <rect x="216" y="184" width="368" height="22" rx="11" fill="#fff7ed" stroke="#fed7aa"/>
-    <text x="400" y="199" fill="#9a3412" font-size="12" text-anchor="middle" font-weight="600">&#9312; Selective communication: decide WHEN and WHAT to share</text>
+    <text x="400" y="199" fill="#9a3412" font-size="12" text-anchor="middle" font-weight="600">&#9312; Decide when to share observations and what to send</text>
   </g>
 
   <!-- ======================== STEP 2: Aggregation and consensus ======================== -->
@@ -75,13 +75,13 @@
 
     <line x1="400" y1="266" x2="400" y2="292" stroke="#475569" stroke-width="2" marker-end="url(#arrowDown)"/>
     <rect x="236" y="270" width="328" height="22" rx="11" fill="#fff7ed" stroke="#fed7aa"/>
-    <text x="400" y="285" fill="#9a3412" font-size="12" text-anchor="middle" font-weight="600">&#9313; Aggregation &amp; consensus: combine local estimates</text>
+    <text x="400" y="285" fill="#9a3412" font-size="12" text-anchor="middle" font-weight="600">&#9313; Combine estimates of the same quantity</text>
   </g>
 
   <!-- ======================== STEP 3: Robustness ======================== -->
   <g>
     <rect x="190" y="302" width="420" height="22" rx="11" fill="#fff7ed" stroke="#fed7aa"/>
-    <text x="400" y="317" fill="#9a3412" font-size="12" text-anchor="middle" font-weight="600">&#9314; Robustness: survive heterogeneity, asynchrony, adversarial feedback</text>
+    <text x="400" y="317" fill="#9a3412" font-size="12" text-anchor="middle" font-weight="600">&#9314; Check for differences between agents, delays, and unreliable feedback</text>
 
     <line x1="400" y1="328" x2="400" y2="354" stroke="#475569" stroke-width="2" marker-end="url(#arrowDown)"/>
   </g>
@@ -89,8 +89,8 @@
   <!-- ======================== RESULT BADGE ======================== -->
   <g>
     <rect x="118" y="360" width="564" height="44" rx="12" fill="#ecfdf5" stroke="#6ee7b7"/>
-    <text x="400" y="378" fill="#065f46" font-size="12.5" text-anchor="middle" font-weight="700">per-agent regret &#8776; single-agent optimal</text>
-    <text x="400" y="395" fill="#0e7490" font-size="11.5" text-anchor="middle">while total communication grows only logarithmically with the horizon</text>
+    <text x="400" y="378" fill="#065f46" font-size="12.5" text-anchor="middle" font-weight="700">How does sharing affect individual and group regret?</text>
+    <text x="400" y="395" fill="#0e7490" font-size="11.5" text-anchor="middle">Count messages, transmitted bits, and delays separately.</text>
   </g>
 
   <!-- ======================== LEGEND (left gutter, clear of the agents row) ======================== -->
