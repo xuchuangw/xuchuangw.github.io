@@ -34,7 +34,7 @@ I study how quantum resources can be used efficiently for communication, learnin
 
 My approach combines **learning theory, quantum algorithms, and optimization**. Online learning, bandits, and reinforcement learning provide tools for making decisions under uncertainty; quantum information brings new opportunities and constraints. I aim to develop algorithms with **provable guarantees** that account for noise, limited measurements, and scarce quantum resources.
 
-<p id="joining-the-lab">I lead <a href="https://qunnel.org/"><strong>Qunnel</strong></a>, the Quantum Networks and Learning group at HKBU. Visit the group website to <a href="https://qunnel.org/team/">meet the team</a> and see <a href="https://qunnel.org/openings/">current openings</a>.</p>
+<p id="joining-the-lab">I lead <a href="https://www.qunnel.org/"><strong>Qunnel</strong></a>, the Quantum Networks and Learning group at HKBU. Visit the group website to <a href="https://www.qunnel.org/team/">meet the team</a> and see <a href="https://www.qunnel.org/openings/">current openings</a>.</p>
 
 ## research highlights and directions
 
