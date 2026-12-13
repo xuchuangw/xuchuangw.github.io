@@ -60,7 +60,7 @@ My broader work develops foundations for learning with limited, heterogeneous, o
 
 </div>
 
-See my [publications](/publications/) for the full list of papers and my [quantum networking overview](/blog/2026/quantum-networking/) for an introduction to that area.
+See my [full publication list](/publications/) for the papers. On my [research blog](/blog/), I explain [how quantum networks distribute entanglement](/blog/2026/quantum-networking/) and [when agents benefit from sharing information](/blog/2026/agentic-networking/). My series on [how to build a quantum computer](/blog/2026/how-to-build-a-quantum-computer/) compares five approaches to qubit hardware.
 
 ## background
 
