@@ -10,7 +10,7 @@
 
   <!-- Title -->
   <text x="400" y="34" fill="#0f172a" font-size="20" text-anchor="middle" font-weight="700">How a quantum repeater chain builds an end-to-end link</text>
-  <text x="400" y="56" fill="#64748b" font-size="13" text-anchor="middle">Short EPR pairs are generated, swapped at repeaters, and distilled into one high-fidelity long-range pair.</text>
+  <text x="400" y="56" fill="#64748b" font-size="13" text-anchor="middle">Swapping joins short links. Optional distillation consumes multiple noisy pairs.</text>
 
   <!-- ======================== TOP ROW: segment-by-segment entanglement ======================== -->
   <text x="60" y="92" fill="#334155" font-size="12" font-weight="600">① Generation</text>
@@ -91,6 +91,6 @@
   <g>
     <line x1="400" y1="328" x2="400" y2="358" stroke="#475569" stroke-width="2" marker-end="url(#arrowDown)"/>
     <rect x="262" y="364" width="276" height="22" rx="11" fill="#ecfdf5" stroke="#a7f3d0"/>
-    <text x="400" y="379" fill="#065f46" font-size="12" text-anchor="middle" font-weight="600">④ Distillation → fewer pairs, higher fidelity</text>
+    <text x="400" y="379" fill="#065f46" font-size="12" text-anchor="middle" font-weight="600">④ Optional distillation of several pairs</text>
   </g>
 </svg>
