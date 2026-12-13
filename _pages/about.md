@@ -34,9 +34,7 @@ I study how quantum resources can be used efficiently for communication, learnin
 
 My approach combines **learning theory, quantum algorithms, and optimization**. Online learning, bandits, and reinforcement learning provide tools for making decisions under uncertainty; quantum information brings new opportunities and constraints. I aim to develop algorithms with **provable guarantees** that account for noise, limited measurements, and scarce quantum resources.
 
-<div class="recruiting-notice">
-<strong>Join my group at HKBU:</strong> I am recruiting a fully funded Postdoc, fully funded Ph.D. students (Spring / Fall 2027), and Research Assistants for research in quantum information and computing. Opportunities are available in Hong Kong, Guangzhou, or remotely, depending on the position. See <a href="/openings/">openings and how to apply</a>.
-</div>
+<p id="joining-the-lab">I lead <a href="https://qunnel.org/"><strong>Qunnel</strong></a>, the Quantum Networks and Learning group at HKBU. Visit the group website to <a href="https://qunnel.org/team/">meet the team</a> and see <a href="https://qunnel.org/openings/">current openings</a>.</p>
 
 ## research highlights and directions
 
@@ -63,14 +61,6 @@ My broader work develops foundations for learning with limited, heterogeneous, o
 </div>
 
 See my [publications](/publications/) for the full list of papers and my [quantum networking overview](/blog/2026/quantum-networking/) for an introduction to that area.
-
-## joining the lab
-
-I welcome students and researchers interested in the mathematical and algorithmic questions behind **quantum networks, quantum learning, and distributed quantum computation**. Strong foundations in probability, optimization, or theoretical computer science are especially useful. Applicants from **computer science, mathematics, and physics** are all welcome.
-
-Alongside Ph.D. and postdoctoral positions, I host **Research Assistants on 3- or 6-month terms**, remotely or onsite at HKBU. These positions suit senior undergraduates, master's students, and recent graduates who want to explore research, prepare for a Ph.D., or develop a project toward publication.
-
-Students in my group publish at venues including NeurIPS, ICML, ICLR, AAAI, SIGMETRICS, and INFOCOM, and collaborate with researchers at UMass, CUHK, CityU, NJU, and SJTU. Meet recent mentees and see their work on the [team page](/team/). For available positions, research topics, and application instructions, visit [openings](/openings/).
 
 ## background
 
