@@ -11,9 +11,12 @@ bibliography: quantum_computing_101.bib
 authors:
   - name: Xuchuang Wang
     url: "/"
-version: "1.2"
+version: "1.3"
 last_updated: 2026-12-18
 changelog:
+  - version: "1.3"
+    date: 2026-12-18
+    note: "Expanded the equations and examples to show how each calculation leads to a measurable result."
   - version: "1.2"
     date: 2026-12-18
     note: "Added one equation to each topic and explained how to read it."
@@ -33,11 +36,11 @@ toc:
 
 Imagine two ways to prepare a qubit. Both give you 0 half the time and 1 half the time. Now apply the same operation to each before measuring. The first preparation always gives 0. The second always gives 1. What did that operation reveal?
 
-The answer is a difference in _relative phase_. I'd start here because the same idea helps explain how quantum algorithms extract information and how noise can destroy it.
+The two states differ in _relative phase_. A gate turns that difference into a change in the probabilities we measure. I'd start here because the same idea helps explain how quantum algorithms extract information and how noise can destroy it.
 
 ## Ten topics at a glance
 
-I'd spend one to two hours on each topic. **Before moving on, I'd aim to explain the equation in my own words.** Each **Start here** link is free to read without an account. The lecture notes and textbook sections go into more detail.
+I'd spend one to two hours on each topic. Each topic has two or three equations. **Before moving on, I'd try to explain what each equation predicts and how I'd see it in a measurement.** Each **Start here** link is free to read without an account. The lecture notes and textbook sections go into more detail.
 
 |     | Topic                                                       | Guiding question                                                             |
 | --- | ----------------------------------------------------------- | ---------------------------------------------------------------------------- |
@@ -64,13 +67,27 @@ For a computer science perspective, I'd pair the book with [Ryan O'Donnell's 201
 
 ### 1. Qubits and measurement
 
-A **qubit** is the basic unit of quantum information. Measuring it in the **computational basis** gives one of two outcomes, 0 or 1. For a qubit in a pure state, we assign a complex number called a **probability amplitude** to each outcome. Call these amplitudes $$\alpha$$ for 0 and $$\beta$$ for 1. The **Born rule** converts them into probabilities.
+A **qubit** is the basic unit of quantum information. Measuring it in the **computational basis** gives one of two outcomes, 0 or 1. We write the corresponding states as $$\lvert0\rangle$$ and $$\lvert1\rangle$$, pronounced “ket zero” and “ket one.” A ket is a vector describing a quantum state.
+
+A qubit in a pure state can be written as a **superposition**, a weighted sum of these two basis states.
+
+$$
+\lvert\psi\rangle=\alpha\lvert0\rangle+\beta\lvert1\rangle
+$$
+
+The weights $$\alpha$$ and $$\beta$$ are complex numbers called **probability amplitudes**. Their magnitudes tell us how large they are, and their phases tell us their angles in the complex plane. The **Born rule** turns them into probabilities by squaring their magnitudes.
 
 $$
 \big(P(0),P(1)\big)=\big(\lvert\alpha\rvert^2,\lvert\beta\rvert^2\big)
 $$
 
-The vertical bars mean magnitude. Squaring each magnitude gives a probability, and the two probabilities add up to one. An amplitude of $$1/\sqrt{2}$$ gives a probability of one half. Changing its sign leaves that probability unchanged. Even with many identically prepared qubits, this measurement alone can't reveal the sign.
+Since the two outcomes exhaust the possibilities, the state must satisfy the **normalization** condition
+
+$$
+\lvert\alpha\rvert^2+\lvert\beta\rvert^2=1.
+$$
+
+If both amplitudes are $$1/\sqrt{2}$$, each outcome has probability one half. Changing the sign of the second amplitude leaves both probabilities unchanged. An ideal measurement that returns 0 leaves the qubit in $$\lvert0\rangle$$, so measuring it again immediately gives 0. To estimate the original probabilities, we need to repeat the preparation as well as the measurement.
 
 **Start here.** The Quantum Atlas uses a sphere to picture [a qubit](https://quantumatlas.umd.edu/entry/qubit/) and connects that picture to physical systems such as atoms and photons.
 
@@ -80,14 +97,28 @@ The vertical bars mean magnitude. Squaring each magnitude gives a probability, a
 
 ### 2. Phase and interference
 
-A **quantum gate** is a reversible operation on qubits. Write the amplitudes in a column, with $$\alpha$$ above $$\beta$$. The **Hadamard gate** (H) combines them by addition and subtraction.
+The two preparations in the opening example are the **plus state** and the **minus state**. Read the top sign for the plus state and the bottom sign for the minus state.
+
+$$
+\lvert\pm\rangle=\frac{\lvert0\rangle\pm\lvert1\rangle}{\sqrt{2}}
+$$
+
+The minus sign changes the **relative phase** of the two amplitudes by half a turn. A **quantum gate** is a reversible operation on qubits. Writing the amplitudes in a column, we can see how the Hadamard gate (H) makes that phase difference visible.
 
 $$
 H\begin{pmatrix}\alpha\\ \beta\end{pmatrix}
 =\frac{1}{\sqrt{2}}\begin{pmatrix}\alpha+\beta\\ \alpha-\beta\end{pmatrix}
 $$
 
-In the **plus state**, the amplitudes are equal, so the bottom entry cancels and we always measure 0. In the **minus state**, the amplitudes have equal magnitudes and opposite signs, so the top entry cancels and we always measure 1. That sign change is a **relative phase** of half a turn. The cancellation is **interference**, and it explains the opening example.
+For the plus state, the bottom entry cancels and we always measure 0. For the minus state, the top entry cancels and we always measure 1. This reinforcement and cancellation of amplitudes is **interference**.
+
+What happens between those extremes? Keep the two magnitudes equal and let the second amplitude have a phase of $$\theta$$ radians relative to the first. Squaring the magnitude of the top entry gives
+
+$$
+P(0\text{ after }H)=\frac{1+\cos\theta}{2}.
+$$
+
+At a quarter turn, the cosine vanishes and both outcomes are equally likely again. Multiplying _both_ amplitudes by the same phase leaves the odds unchanged for every measurement. That's a **global phase**.
 
 **Start here.** [Single qubit interference](https://qubit.guide/2.4-single-qubit-interference.html) puts a phase shift between two Hadamard gates. Follow the circuit diagram to see how changing the phase changes the output probabilities.
 
@@ -97,16 +128,30 @@ In the **plus state**, the amplitudes are equal, so the bottom entry cancels and
 
 ### 3. Quantum circuits
 
-A **quantum circuit** is a sequence of operations, usually drawn from left to right with one wire per qubit. Two qubits have four possible computational-basis outcomes, 00, 01, 10, and 11. To describe two independently prepared pure states together, we multiply their amplitudes in all four combinations. This is the **tensor product**.
+A **quantum circuit** is a sequence of operations, usually drawn from left to right with one wire per qubit. Two qubits have four possible computational-basis outcomes, 00, 01, 10, and 11. The **tensor product** $$\otimes$$ combines independently prepared states. For example, put the qubit from topic 1 on the first wire and a fresh qubit in state $$\lvert0\rangle$$ on the second.
 
-The notation $$\lvert a,b\rangle$$, read “ket a, b,” labels a two-qubit basis state. We can omit the comma when both bits are digits. The controlled-NOT (CNOT) gate uses the first bit, $$a$$, as the control and the second, $$b$$, as the target.
+$$
+\lvert\psi\rangle\otimes\lvert0\rangle
+=\alpha\lvert00\rangle+\beta\lvert10\rangle
+$$
+
+The controlled-NOT (CNOT) gate uses the first bit, $$a$$, as the control and the second, $$b$$, as the target. The comma separates the two labels.
 
 $$
 \mathrm{CNOT}\,\lvert a,b\rangle
 =\lvert a,a\oplus b\rangle
 $$
 
-The symbol $$\oplus$$ means addition modulo two (XOR). The control stays the same. A control of 0 leaves the target alone, and a control of 1 flips it. For a **superposition**, a weighted sum of basis states, we apply this rule to each term without measuring the control.
+The symbol $$\oplus$$ means addition modulo two (XOR). A control of 0 leaves the target alone, and a control of 1 flips it. A gate acts **linearly**, so we can apply the rule to each term of a superposition and keep its amplitude.
+
+$$
+\begin{aligned}
+&\mathrm{CNOT}\big(\lvert\psi\rangle\otimes\lvert0\rangle\big)\\
+&\quad=\alpha\lvert00\rangle+\beta\lvert11\rangle
+\end{aligned}
+$$
+
+The 00 term stays put and the 10 term becomes 11. If we now measure both qubits, they always agree. The circuit created that correlation without first measuring the control.
 
 **Start here.** IBM's [Circuits](https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/quantum-circuits/circuits) begins with familiar classical logic gates. Follow the wires from input to output before moving to the quantum diagrams.
 
@@ -118,16 +163,23 @@ The symbol $$\oplus$$ means addition modulo two (XOR). The control stays the sam
 
 ### 4. Entanglement
 
-Two qubits are **entangled** when their joint state cannot be explained by preparing them separately, even with shared randomness. Start with 00, apply H to the first qubit, then use it as the control of a CNOT on the second. The result is a **Bell pair**.
+Two qubits are **entangled** when their joint state cannot be prepared by choosing their individual states separately, even with shared randomness. Start with 00, apply H to the first qubit to make the plus state, then apply the CNOT from topic 3. The result is a **Bell pair**.
 
 $$
 \lvert\Phi^+\rangle
 =\frac{\lvert00\rangle+\lvert11\rangle}{\sqrt{2}}
 $$
 
-Only 00 and 11 have nonzero amplitudes. Each occurs half the time, so either qubit looks random on its own, yet the two results always agree.
+Only 00 and 11 occur, each half the time. Either qubit looks random on its own. Two independent fair bits would also produce 01 and 10, so the state cannot be a product of two individual qubit states. But two people who receive copies of the same fair coin toss would still see perfect agreement.
 
-Two copies of a fair classical bit would also agree. The plus sign in the equation tells us something more. If both observers apply H before measuring, the amplitudes for 01 and 10 cancel. The Bell pair still gives matching results in this **plus/minus basis**, while the classical mixture gives independent results.
+Now express the same state in the **plus/minus basis** from topic 2. The label $$\lvert++\rangle$$ means that both qubits are in the plus state within that term.
+
+$$
+\lvert\Phi^+\rangle
+=\frac{\lvert++\rangle+\lvert--\rangle}{\sqrt{2}}
+$$
+
+Expanding the two terms makes the 01 and 10 amplitudes cancel. To measure in this basis, each observer applies H before the usual measurement. The Bell pair still gives matching results every time. For the classical mixture of 00 and 11, the results now agree only half the time. This second measurement setting reveals the difference.
 
 **Start here.** [Bell states](https://qubit.guide/5.7-bell-states.html) follows the amplitudes through the two gates above. The first circuit is enough for a first pass.
 
@@ -137,15 +189,28 @@ Two copies of a fair classical bit would also agree. The plus sign in the equati
 
 ### 5. Quantum teleportation
 
-**Quantum teleportation** transfers an unknown quantum state $$\lvert\psi\rangle$$ from one qubit to another. Alice and Bob share the Bell pair from topic 4. Alice measures her half together with the qubit she wants to transfer. This **Bell measurement** gives two classical bits, $$a$$ and $$b$$. They tell Bob how to recover the original state from his qubit, whose state just after the measurement is $$\lvert\psi_B\rangle$$.
+**Quantum teleportation** transfers an unknown state $$\lvert\psi\rangle$$ from Alice's input qubit Q to Bob's qubit B. Alice and Bob first share a Bell pair. Alice keeps qubit A and Bob keeps B. Their three qubits start in the state
+
+$$
+\lvert\Psi_{\mathrm{in}}\rangle
+=\lvert\psi\rangle_Q\otimes\lvert\Phi^+\rangle_{AB}.
+$$
+
+Alice makes a **Bell measurement** by reversing the preparation in topic 4. She applies CNOT from Q to A, applies H to Q, then measures Q and A in that order. Call her results $$a$$ and $$b$$. Each two-bit message occurs with probability one quarter, whatever the input state.
+
+Conditioned on Alice's result, Bob's qubit is in the state
+
+$$
+\lvert\psi_B\rangle=X^b Z^a\lvert\psi\rangle.
+$$
+
+The **bit flip** $$X$$ swaps the amplitudes. The **phase flip** $$Z$$ changes the sign of the second amplitude. An exponent of 0 skips a gate. Both gates undo themselves, so Bob can recover the state by reversing the order.
 
 $$
 Z^a X^b\lvert\psi_B\rangle=\lvert\psi\rangle
 $$
 
-Read the gates from right to left. Bob applies the bit flip $$X$$ if the second bit is 1, then the phase flip $$Z$$ if the first bit is 1. The bit flip swaps the two amplitudes, and the phase flip changes the sign of the second. An exponent of 0 means skip that gate. The message 10 therefore calls for a phase flip alone.
-
-The protocol consumes the Bell pair and leaves Alice without a copy. This agrees with the **no-cloning theorem**, which rules out a device that can perfectly copy any unknown quantum state.
+Read the gates from right to left. If Alice sends 10, only the sign of the second amplitude has changed, so Bob applies Z alone. If she sends 11, Bob applies X first and Z second. He needs the message to choose the correction, even though the message alone tells him nothing about the amplitudes. The protocol consumes the Bell pair and leaves Alice without a copy, consistent with the **no-cloning theorem**.
 
 **Start here.** The illustrated [Quantum Atlas guide to teleportation](https://quantumatlas.umd.edu/entry/teleportation/) tracks what travels between the two locations and what Alice and Bob must share in advance.
 
@@ -157,16 +222,28 @@ The protocol consumes the Bell pair and leaves Alice without a copy. This agrees
 
 ### 6. Oracles and phase kickback
 
-An **oracle** is a circuit that lets an algorithm evaluate a function. One use of the oracle counts as one **query**. Consider an oracle $$U_f$$ that flips an output qubit whenever the function $$f$$ returns 1. Prepare the output in the minus state $$\lvert-\rangle$$ from topic 2.
+An **oracle** is a circuit that lets an algorithm evaluate a function. One use of the oracle counts as one **query**. For a function $$f$$ that returns a single bit, the usual oracle keeps the input $$x$$ and adds the answer to the target bit $$y$$ using XOR.
+
+$$
+U_f\lvert x,y\rangle=\lvert x,y\oplus f(x)\rangle
+$$
+
+If the function returns 1, the target flips. Now prepare the target in the minus state from topic 2. Swapping its two amplitudes reverses both signs, so the oracle acts as follows.
 
 $$
 U_f\lvert x\rangle\lvert-\rangle
 =(-1)^{f(x)}\lvert x\rangle\lvert-\rangle
 $$
 
-Here $$x$$ labels an input. Flipping the minus state swaps its two amplitudes, which reverses both signs. The factor in front is therefore +1 for inputs where the function returns 0 and −1 where it returns 1. In a superposition of inputs, these signs can change the relative phase between terms. This is **phase kickback**.
+For a single input the sign is a global phase. For a superposition of inputs it can become a relative phase, because the function can return different answers on different inputs. This is **phase kickback**.
 
-Deutsch's algorithm uses the resulting interference to decide whether a function from one bit to one bit gives the same answer for both inputs. One quantum query suffices. A classical algorithm needs two queries to be certain.
+**Deutsch's algorithm** starts the input in the plus state and the target in the minus state. After one query, equal answers leave the input in the plus state up to a global phase. Different answers produce the minus state up to a global phase. Applying H and measuring the input gives the bit
+
+$$
+b=f(0)\oplus f(1).
+$$
+
+A result of 0 means the answers agree, and 1 means they differ. A classical algorithm needs both function values to decide this with certainty.
 
 **Start here.** [Phase kick-back](https://qubit.guide/5.12-phase-kick-back.html) compares two circuit diagrams. Look for the phase gate from topic 2 and see how a controlled operation takes its place.
 
@@ -176,15 +253,27 @@ Deutsch's algorithm uses the resulting interference to decide whether a function
 
 ### 7. Grover's search algorithm
 
-Suppose one of $$N$$ items is marked. We start with equal amplitudes for all items. A **phase oracle** changes the sign of the marked amplitude. Let $$a_i$$ be the amplitude of item $$i$$ after this sign change, and let $$\bar a$$ be the mean of all the amplitudes at that point. The **diffusion operator** reflects each amplitude about the mean.
+Suppose one of $$N$$ items is marked. We start with equal positive amplitudes for all items. A **phase oracle** changes the sign of the marked amplitude. Call the amplitudes immediately after the oracle $$a_1,\ldots,a_N$$. Their mean is
 
 $$
-a_i' = 2\bar a-a_i
+\bar a=\frac{1}{N}\sum_{i=1}^{N}a_i.
 $$
 
-The prime denotes the new amplitude. With four items, the oracle leaves three amplitudes at ½ and changes the marked one to −½. Their mean is ¼. The reflection sends the marked amplitude to 1 and all the others to 0, so one query suffices in this case.
+The **diffusion operator** reflects each amplitude about that mean. The prime denotes the new amplitude.
 
-This process is called **amplitude amplification**. With one marked item among many, about $$\pi\sqrt{N}/4$$ queries give a success probability close to one. More repetitions can lower it again. The speedup counts queries, so the time needed to run the oracle still matters.
+$$
+a_i'=2\bar a-a_i
+$$
+
+With four items, the oracle leaves three amplitudes at ½ and changes the marked one to −½. Their mean is ¼. The reflection sends the marked amplitude to 1 and the others to 0. One query suffices here.
+
+For larger searches, the number of repetitions matters. Each oracle call followed by diffusion rotates the state toward the marked item and can eventually carry it past the target. Picture the marked amplitude as the vertical component of a unit vector. Its starting height is $$1/\sqrt{N}$$, so its starting angle above the horizontal is $$\theta$$, the inverse sine of that height. Each round adds twice the starting angle. After $$k$$ rounds the success probability is
+
+$$
+P_k=\sin^2\!\big((2k+1)\theta\big).
+$$
+
+With four items, the starting angle is 30 degrees and one round brings it to 90 degrees. A second round takes it to 150 degrees, dropping success back to ¼. With one marked item among many, the first peak comes after roughly $$\pi\sqrt{N}/4$$ queries. This is **amplitude amplification**. The cost of implementing each query still matters for the running time.
 
 **Start here.** The SciBits post [Grover’s Algorithm](https://www.scibits.blog/posts/grover/) explains why two reflections produce a rotation. I'd read through “Number of Iterations” and save the code for later.
 
@@ -194,15 +283,28 @@ This process is called **amplitude amplification**. With one marked item among m
 
 ### 8. Quantum phase estimation
 
-An **eigenstate** $$\lvert u\rangle$$ of a gate $$U$$ is a state that the gate leaves unchanged apart from a phase. **Quantum phase estimation** estimates the phase as a fraction of a full turn, denoted by $$\phi$$.
+An **eigenstate** $$\lvert u\rangle$$ of a gate $$U$$ is a state that the gate leaves unchanged apart from a phase. **Quantum phase estimation** aims to find that phase as a fraction $$\phi$$ of a full turn, from zero up to but excluding one.
 
 $$
 U\lvert u\rangle=e^{2\pi i\phi}\lvert u\rangle
 $$
 
-The exponential is a complex number of magnitude one, with $$i$$ the imaginary unit. We count turns from zero up to, but excluding, one full turn. For half a turn it is −1. Multiplying the entire state by −1 has no observable effect, but applying $$U$$ only when a control qubit is 1 changes the relative phase on that control. In the half-turn case, a control prepared in the plus state becomes the minus state.
+The exponential is a complex number of magnitude one, with $$i$$ the imaginary unit. Applied to the whole state, this phase is invisible. Instead, prepare a control in the plus state and apply $$U$$ to the eigenstate only when the control is 1. Phase kickback leaves the control in the state
 
-To distinguish finer fractions of a turn, the circuit uses several controls and different powers of $$U$$. The inverse quantum Fourier transform combines the information on the controls so that measuring them gives a binary estimate of $$\phi$$.
+$$
+\lvert c\rangle
+=\frac{\lvert0\rangle+e^{2\pi i\phi}\lvert1\rangle}{\sqrt{2}}.
+$$
+
+For half a turn the exponential is −1, so the control becomes the minus state. One Hadamard gate distinguishes this from zero turns.
+
+For finer resolution, use $$m$$ controls. Each controls a different power of the gate, starting with $$U$$, then $$U^2$$, then $$U^4$$, and so on. Each successive control picks up twice the phase of the previous one, wrapping around after each full turn. The **inverse quantum Fourier transform** uses interference to turn that pattern into high probabilities for the closest binary fractions of a turn. We measure the controls and read the resulting bit string as an integer $$y$$. The estimate in turns is
+
+$$
+\widehat{\phi}=\frac{y}{2^m}.
+$$
+
+For three controls, the bit string 010 represents the integer 2. Dividing by eight gives a quarter turn. In an ideal circuit, a phase exactly on this grid gives the corresponding integer with certainty. Other phases give a spread of outcomes concentrated near the true phase.
 
 **Start here.** [Phase estimation](https://qubit.guide/10.8-phase-estimation.html) starts with just two possible phases, zero and half a turn. That first example connects the longer algorithm to the plus and minus states in topic 2.
 
@@ -214,15 +316,28 @@ To distinguish finer fractions of a turn, the circuit uses several controls and 
 
 ### 9. Noise and mixed states
 
-Compare a qubit in the plus state with one prepared by tossing a fair coin and choosing 0 or 1. Both give equally likely outcomes in the computational basis. After H, the plus state gives 0 with certainty, while the **mixed state** from the coin toss still gives a random bit.
-
-Interaction with the environment can gradually turn the plus state into that mixture. This loss of a stable relative phase is called **dephasing**. A **density matrix** can describe every stage of this example.
+Compare the plus state with a qubit prepared by tossing a fair coin and choosing 0 or 1. Both give equally likely outcomes in the computational basis. A **density matrix** describes both a pure state and a statistical mixture. For this example, one real number $$c$$ tracks the difference.
 
 $$
 \rho(c)=\frac{1}{2}\begin{pmatrix}1&c\\ c&1\end{pmatrix}
 $$
 
-The diagonal entries are the probabilities of 0 and 1. They stay at one half. The off-diagonal entries track **coherence**, the ability of the two terms to interfere. As $$c$$ falls from 1 to 0, the certainty of measuring 0 after H gives way to a fair coin toss.
+The diagonal entries give the probabilities of 0 and 1. The off-diagonal entries track **coherence**, the ability of the two terms to interfere. The plus state has full coherence here, with $$c$$ equal to 1. **Dephasing** can gradually reduce $$c$$ to zero, giving the same mixed state as the coin toss.
+
+To see this change, apply H before measuring. For a density matrix, a gate acts on the left and its conjugate transpose acts on the right. H is real and symmetric, so we use H on both sides.
+
+$$
+H\rho(c)H=\frac{1}{2}
+\begin{pmatrix}1+c&0\\ 0&1-c\end{pmatrix}
+$$
+
+The top-left entry now gives a direct way to measure the remaining coherence.
+
+$$
+P(0\text{ after }H)=\frac{1+c}{2}
+$$
+
+With full coherence, we always get 0. When $$c$$ falls to one half, the probability drops to 75%. With complete dephasing, we're back to a fair coin toss. The original measurement would have missed the change entirely.
 
 **Start here.** [Instructive examples](https://qubit.guide/8.3-instructive-examples.html) puts the density matrices for a superposition and a statistical mixture side by side. Look at the entries off the main diagonal to see where the two cases differ.
 
@@ -232,18 +347,36 @@ The diagonal entries are the probabilities of 0 and 1. They stay at one half. Th
 
 ### 10. Quantum error correction
 
-The **three-qubit bit-flip code** stores one logical qubit in three physical qubits. It encodes 0 as 000 and 1 as 111, preserving the amplitudes $$\alpha$$ and $$\beta$$ of the original qubit. Here is what happens when a bit flip $$X_2$$ hits the middle qubit.
+The **three-qubit bit-flip code** stores one logical qubit in three physical qubits. The subscript L labels the encoded state. The amplitudes from topic 1 now belong to two three-bit strings.
 
 $$
-\begin{aligned}
-&X_2\big(\alpha\lvert000\rangle+\beta\lvert111\rangle\big)\\
-&\quad=\alpha\lvert010\rangle+\beta\lvert101\rangle
-\end{aligned}
+\lvert\psi_L\rangle=\alpha\lvert000\rangle+\beta\lvert111\rangle
 $$
 
-In both terms on the second line, the middle bit differs from each neighbor. Two **parity checks** compare adjacent bits. Their results, called the **error syndrome**, are identical for 010 and 101. If at most one bit flipped, those two mismatches pinpoint the middle qubit. Flipping it back restores the encoded state without revealing the values of the amplitudes.
+Suppose a bit flip $$X_2$$ hits the middle qubit. It changes the middle bit in both terms and leaves their amplitudes intact.
 
-A phase flip leaves both checks unchanged, so protecting against phase errors requires additional checks.
+$$
+X_2\lvert\psi_L\rangle=\alpha\lvert010\rangle+\beta\lvert101\rangle
+$$
+
+Measuring all three qubits would destroy the superposition. Instead, two **parity checks** compare adjacent bits. For a basis string $$b_1b_2b_3$$, the pair of results is the **error syndrome**
+
+$$
+s=(b_1\oplus b_2,\;b_2\oplus b_3).
+$$
+
+A 1 means the neighbors disagree. Both 010 and 101 give the same syndrome, 11. Measuring only the parities preserves the superposition because the checks cannot distinguish those two strings. Assuming at most one bit flipped, we can read all four syndromes directly.
+
+| Syndrome | Which neighbors disagree? | Correction            |
+| -------- | ------------------------- | --------------------- |
+| 00       | Neither pair              | Do nothing            |
+| 10       | First and second          | Flip the first qubit  |
+| 11       | Both pairs                | Flip the middle qubit |
+| 01       | Second and third          | Flip the third qubit  |
+
+In our example, applying $$X_2$$ again restores the encoded state, including the relative phase.
+
+A phase flip changes a sign while leaving both parities unchanged. That's why protecting an arbitrary qubit also requires checks sensitive to phase errors.
 
 **Start here.** Microsoft's [three-qubit code example](https://learn.microsoft.com/en-us/azure/quantum/concepts-error-correction) follows a qubit from encoding through error detection. The diagrams show how extra qubits record the parity checks.
 
