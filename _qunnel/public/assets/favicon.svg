@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="32" height="32" viewBox="192 187 896 896"
+     role="img" aria-labelledby="title description">
+  <title id="title">Qunnel icon</title>
+  <desc id="description">A royal-blue angular Q with a thick, rounded tunnel arch cut out of its center. Transparent background.</desc>
+  <path id="qunnel-mark" fill="#0024AC" fill-rule="evenodd" d="
+    M 433 199
+    H 822
+    L 1042 419
+    V 805
+    L 923 926
+    L 1067 1070
+    H 810
+    L 759 1019
+    H 420
+    L 212 807
+    V 419
+    Z
+    M 354 823
+    V 598.5
+    A 267.5 267.5 0 0 1 889 598.5
+    V 823
+    H 770
+    V 607.5
+    A 148.5 148.5 0 0 0 473 607.5
+    V 823
+    Z"/>
+</svg>

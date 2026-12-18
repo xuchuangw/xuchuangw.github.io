@@ -197,6 +197,30 @@ h1.post-title {
   }
 }
 
+@media (max-width: 575.98px) {
+  .post:has(.recruiting-notice) {
+    .post-header {
+      margin-bottom: 1rem;
+    }
+
+    .post-title {
+      margin-top: .65em;
+    }
+
+    .profile {
+      display: grid;
+      grid-template-columns: min(26vw, 7rem) 1fr;
+      align-items: center;
+      gap: .85rem;
+      margin: 0 0 1rem;
+
+      figure {
+        margin: 0;
+      }
+    }
+  }
+}
+
 // ---------------------------------------------------------------------------
 // 6. Navigation — Inter links, serif wordmark, quiet underline-on-hover.
 // ---------------------------------------------------------------------------
@@ -271,6 +295,36 @@ h1.post-title {
     font-family: $font-ui;
     font-size: 0.9rem;
     font-weight: 500;
+  }
+}
+
+.navbar .publications-nav {
+  .dropdown-item.active,
+  .dropdown-item:hover,
+  .dropdown-item:focus {
+    color: var(--global-theme-color);
+    background: var(--global-notice-bg);
+  }
+
+  .dropdown-item.active {
+    font-weight: 600;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--global-theme-color);
+    outline-offset: -2px;
+  }
+}
+
+@media (max-width: 991.98px) {
+  #navbarNav.show {
+    max-height: calc(100dvh - 4rem);
+    overflow-y: auto;
+  }
+
+  // Keep this submenu in the collapsed navigation flow despite MDB's absolute positioning.
+  .navbar .publications-nav .dropdown-menu {
+    position: static !important;
   }
 }
 
@@ -387,6 +441,82 @@ a {
 // 10. Publications — title, author emphasis, venue badges, link buttons.
 //     Badges & buttons switch to Inter for crisp small-size legibility.
 // ---------------------------------------------------------------------------
+#paper-filters {
+  font: 400 .82rem/1.45 $font-ui;
+
+  .paper-search {
+    display: flex;
+    gap: .65rem;
+    align-items: center;
+    padding: .65rem .85rem;
+    border: 1px solid var(--global-text-color-light);
+    border-radius: .3rem;
+    color: var(--global-text-color-light);
+    &:focus-within {
+      outline: 2px solid var(--global-theme-color);
+      outline-offset: 2px;
+    }
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    font: inherit;
+    font-size: .9rem;
+    color: var(--global-text-color);
+    background: transparent;
+    border: 0;
+    outline: none;
+    &::placeholder { color: var(--global-text-color-light); }
+  }
+
+  #paper-count { font-variant-numeric: tabular-nums; }
+
+  .paper-topics {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    column-gap: 1.1rem;
+    margin-top: .65rem;
+  }
+
+  button {
+    padding: .5rem 0;
+    background: none;
+    color: var(--global-text-color);
+    border: 0;
+    border-bottom: 2px solid transparent;
+    font: inherit;
+    font-weight: 500;
+    &:hover, &[aria-pressed="true"] {
+      color: var(--global-theme-color);
+      border-color: currentColor;
+    }
+    &:focus-visible {
+      outline: 2px solid var(--global-theme-color);
+      outline-offset: 2px;
+    }
+  }
+
+  #paper-reset {
+    color: var(--global-theme-color);
+    margin-left: auto;
+  }
+
+  #no-papers { margin-top: 1.5rem; }
+
+  @media (max-width: 44rem) {
+    .paper-search { padding: .6rem; gap: .35rem; }
+    .paper-topics { column-gap: .85rem; }
+    #paper-count { font-size: .73rem; }
+    #paper-reset { margin-left: 0; }
+  }
+}
+
+#paper-filters + .publications, #paper-filters + .publications h2.bibliography:first-child {
+  margin-top: 1rem;
+}
+
 .publications {
   h1 {
     font-family: $font-serif-display;
@@ -405,7 +535,40 @@ a {
     color: var(--global-text-color-light);
   }
 
+  h2.bibliography + ol.bibliography { padding-top: .65rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    ol.bibliography li .bibtex.hidden { transition: none; }
+  }
+
   ol.bibliography li {
+    @media (min-width: 576px) and (max-width: 940px) {
+      .abbr { flex: 0 0 8.5rem; max-width: 8.5rem; }
+      .abbr + [id] { flex: 1; min-width: 0; margin-right: 3.7rem; max-width: none; }
+    }
+
+    .links .btn:focus-visible {
+      outline: 2px solid var(--global-theme-color);
+      outline-offset: 3px;
+    }
+
+    .links .btn.copy-bib { padding-inline: .4rem; }
+
+    .links .btn.copy-bib:not(:hover) {
+      color: var(--global-theme-color);
+      border-color: transparent;
+    }
+
+    .bibtex pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      text-align: left;
+    }
+
+    [id] {
+      scroll-margin-top: 5rem;
+    }
+
     .title {
       font-family: $font-serif-body;
       font-weight: 700;
@@ -467,7 +630,21 @@ a {
     }
 
     // Link buttons (.btn) — Inter, quiet outline that fills on hover.
-    .links a.btn {
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .4rem;
+      margin-block: .45rem;
+    }
+
+    .links .btn, .links a.btn {
+      margin: 0;
+      color: var(--global-text-color);
+      border: 1px solid var(--global-text-color);
+      padding: .25rem .75rem;
+      background: transparent;
+      text-transform: none;
       font-family: $font-ui;
       font-size: 0.78rem;
       font-weight: 500;
@@ -568,7 +745,16 @@ footer.sticky-bottom .container {
 // 16. Recruiting notice — the landing CTA as a quiet, finished component
 //     (replaces the inline-styled div in about.md). Uses --global-notice-bg.
 // ---------------------------------------------------------------------------
+#joining-the-lab {
+  scroll-margin-top: 5rem;
+
+  a {
+    white-space: nowrap;
+  }
+}
+
 .recruiting-notice {
+  display: flow-root;
   background: var(--global-notice-bg);
   border-left: 3px solid var(--global-theme-color);
   border-radius: 4px;
@@ -579,6 +765,10 @@ footer.sticky-bottom .container {
   strong:first-child {
     color: var(--global-theme-color);
   }
+
+  & + h2 {
+    clear: both;
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -587,12 +777,6 @@ footer.sticky-bottom .container {
 //     (.post > article > .clearfix a:not(.btn):not(.navbar-brand) is (0,4,2));
 //     this selector is (0,5,2) and therefore wins.
 // ---------------------------------------------------------------------------
-.post > article > .clearfix > .research-overview {
-  // Keep each research direction aligned beside the floated profile photo.
-  display: flow-root;
-  padding-left: 1.25em;
-}
-
 .post > article > .clearfix > .research-highlights {
   a:not(.btn):not(.navbar-brand) {
     text-decoration: none;

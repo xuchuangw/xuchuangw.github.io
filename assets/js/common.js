@@ -1,11 +1,13 @@
 $(document).ready(function () {
-  // add toggle functionality to abstract and bibtex buttons
+  // Abstract and BibTeX panels are mutually exclusive.
   $("a.abstract").click(function () {
+    $(this).siblings("button.bibtex[aria-expanded=true]").trigger("click");
     $(this).parent().parent().find(".abstract.hidden").toggleClass("open");
-    $(this).parent().parent().find(".bibtex.hidden.open").toggleClass("open");
   });
-  $("a.bibtex").click(function () {
-    $(this).parent().parent().find(".bibtex.hidden").toggleClass("open");
+  $("button.bibtex").click(function () {
+    const open = $(this).attr("aria-expanded") !== "true";
+    $(this).attr("aria-expanded", String(open));
+    $(this).parent().parent().find(".bibtex.hidden").toggleClass("open", open).attr("aria-hidden", String(!open));
     $(this).parent().parent().find(".abstract.hidden.open").toggleClass("open");
   });
   $("a").removeClass("waves-effect waves-light");
