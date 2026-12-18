@@ -9,7 +9,7 @@
 
 ## Preview and deploy
 
-From the homepage repository root, run `python3 -m http.server 4100 --bind 127.0.0.1 --directory _qunnel/public`. Visit [the local site](http://127.0.0.1:4100/) and check the team, openings, application email links and return link to the personal homepage.
+From the homepage repository root, run `python3 -m http.server 4100 --bind 127.0.0.1 --directory _qunnel/public`. Open `127.0.0.1:4100` in your browser and check the team, openings, application email links and return link to the personal homepage.
 
 The lab has a separate deployment. A GitHub Pages build updates the personal site only. To package Qunnel, run the following from the repository root, using a fresh ZIP archive each time.
 
