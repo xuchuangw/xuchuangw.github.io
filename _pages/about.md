@@ -11,8 +11,6 @@ profile:
   image_alt: Xuchuang Wang
   image_circular: true # crops the image to make it circular
   more_info: >
-    Assistant Professor,<br>
-    Dept. of Computer Science, HKBU<br>
     <a href="mailto:xuchuangw@hkbu.edu.hk">xuchuangw [at] hkbu.edu.hk</a><br>
     <a href="https://scholar.google.com/citations?user=QJ66dEcAAAAJ">Google Scholar</a>
 
@@ -22,19 +20,11 @@ selected_papers: false # includes a list of papers marked as "selected={true}"
 social: true # includes social icons at the bottom of the page
 ---
 
-I am an Assistant Professor in the [Department of Computer Science](https://www.comp.hkbu.edu.hk/v1/) at [Hong Kong Baptist University](https://www.hkbu.edu.hk/). My research develops the **algorithmic foundations of quantum information and computing**, with a focus on **quantum networking**, **quantum machine learning**, and an expanding direction in **distributed quantum computing**.
+I am an Assistant Professor in the [Department of Computer Science](https://www.comp.hkbu.edu.hk/v1/) at [Hong Kong Baptist University](https://www.hkbu.edu.hk/). I use learning theory and optimization to design algorithms for **quantum networking**, **quantum machine learning**, and **distributed quantum computing**.
 
-I study how quantum resources can be used efficiently for communication, learning, and computation:
+<p id="joining-the-lab">I lead <strong><a href="https://www.qunnel.org/">Qunnel</a></strong>, the Quantum Networks and Learning group at HKBU. <a href="https://www.qunnel.org/team/">Meet the team</a>.</p>
 
-<!-- prettier-ignore -->
-- **Quantum networking:** how to distribute entanglement, select reliable paths, and characterize noisy quantum links.
-- **Quantum machine learning:** when quantum access to information can accelerate learning and sequential decision-making.
-- **Distributed quantum computing:** how to coordinate entanglement, communication, and computation across interconnected quantum processors.
-{: .research-overview }
-
-My approach combines **learning theory, quantum algorithms, and optimization**. Online learning, bandits, and reinforcement learning provide tools for making decisions under uncertainty; quantum information brings new opportunities and constraints. I aim to develop algorithms with **provable guarantees** that account for noise, limited measurements, and scarce quantum resources.
-
-<p id="joining-the-lab">I lead <a href="https://www.qunnel.org/"><strong>Qunnel</strong></a>, the Quantum Networks and Learning group at HKBU. Visit the group website to <a href="https://www.qunnel.org/team/">meet the team</a> and see <a href="https://www.qunnel.org/openings/">current openings</a>.</p>
+<p class="recruiting-notice"><strong>We’re hiring!</strong> We welcome applications from prospective Ph.D. students (Fall 2027), postdocs, and research assistants. <a href="https://www.qunnel.org/openings/">View openings</a>.</p>
 
 ## research highlights and directions
 
@@ -66,6 +56,6 @@ See my [full publication list](/publications/) for the papers. On my [research b
 
 Before joining HKBU, I was an [RGC Junior Research Fellow](https://www.ugc.edu.hk/eng/rgc/funding_opport/jrfs/) in the [Department of Computer Science and Engineering](https://www.cse.cuhk.edu.hk/) at [The Chinese University of Hong Kong](https://www.cuhk.edu.hk/). Previously, I spent three years as a postdoctoral researcher at [UMass Amherst](https://www.cics.umass.edu/), working with [Don Towsley](https://www-net.cs.umass.edu/personnel/towsley.html) in [ACQUIRE Lab](https://acquire.cs.umass.edu/) and [Mohammad Hajiesmaili](https://groups.cs.umass.edu/hajiesmaili/) in [SOLAR Lab](https://solar.cs.umass.edu/).
 
-I received my Ph.D. in Computer Science and Engineering from CUHK, advised by [John C.S. Lui](https://www.cse.cuhk.edu.hk/~cslui/) in [ANSR Lab](http://ansrlab.cse.cuhk.edu.hk/), and my B.Eng. with Honours from [Xi'an Jiaotong University](https://en.xjtu.edu.cn/) through the honours program now known as [Qian Xuesen Honors College](https://bjb.xjtu.edu.cn/).
+I received my Ph.D. in Computer Science and Engineering from CUHK, advised by [John C.S. Lui](https://www.cse.cuhk.edu.hk/~cslui/) in [ANSR Lab](https://www.cse.cuhk.edu.hk/~cslui/ANSRlab/), and my B.Eng. with Honours from [Xi'an Jiaotong University](https://en.xjtu.edu.cn/) through the honours program now known as [Qian Xuesen Honors College](https://bjb.xjtu.edu.cn/).
 
 My work has received the <span style="color: var(--global-theme-color);">**Best Paper Award at IEEE Quantum Week (QCE) 2026**</span> and the <span style="color: var(--global-theme-color);">**Best Paper Runner-Up at ACM SIGMETRICS 2025**</span>.

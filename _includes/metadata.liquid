@@ -216,26 +216,24 @@
     {% capture link %}https://www.zotero.org/{{ site.zotero_username }}{% endcapture %}
     {% assign sameaslinks = sameaslinks | push: link %}
   {% endif %}
-  {% if sameaslinks != blank %}
-    {% assign sameaslinks = sameaslinks | split: '' %}
-  {% endif %}
-
   <script type="application/ld+json">
     {
-        "author":
-        {
-            "@type": "Person",
-            "name": "{{ author_name }}"
-        },
-        "url": "{{ page.url | prepend: site.baseurl | prepend: site.url }}",
-        "@type": "{% if is_blog_post %}BlogPosting{% else %}WebSite{% endif %}",
-        "description": "{% if page.description %}{{ page.description }}{% elsif site.description %}{{ site.description }}{% endif %}",
-        "headline": "{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}",
-        {% if sameaslinks != blank %}
-        "sameAs": {{ sameaslinks }},
-        {% endif %}
-        "name": "{{ author_name }}",
-        "@context": "https://schema.org"
+      "@context": "https://schema.org",
+      "@type": "{% if is_blog_post %}BlogPosting{% elsif page.permalink == '/publications/' or page.permalink == '/selected-publications/' %}CollectionPage{% elsif page.permalink == '/' %}ProfilePage{% else %}WebPage{% endif %}",
+      "url": {{ page.url | absolute_url | jsonify }},
+      "name": {% if page.permalink == '/' %}{{ author_name | jsonify }}{% else %}{{ page.title | default: author_name | jsonify }}{% endif %},
+      {% if is_blog_post %}"headline": {{ page.title | jsonify }},{% endif %}
+      "description": {{ page.description | default: site.description | strip | jsonify }},
+      "{% if page.permalink == '/' %}mainEntity{% else %}author{% endif %}": {
+        "@type": "Person",
+        "@id": "{{ '/' | absolute_url }}#xuchuang-wang",
+        "name": {{ author_name | strip | jsonify }},
+        "url": "{{ '/' | absolute_url }}",
+        "jobTitle": "Assistant Professor",
+        "affiliation": {"@type": "CollegeOrUniversity", "name": "Hong Kong Baptist University"},
+        "memberOf": {"@id": "https://qunnel.org/#group"},
+        "sameAs": {{ sameaslinks | jsonify }}
+      }
     }
   </script>
 {% endif %}
