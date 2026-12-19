@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="202" viewBox="0 0 480 202" role="img" aria-labelledby="title desc">
+  <title id="title">Preparing and measuring a Bell pair</title>
+  <desc id="desc">The first wire passes through H and controls a CNOT on the second wire. Both qubits are measured in the computational basis.</desc>
+  <rect width="480" height="202" rx="12" fill="#f6f9fc"/>
+  <g fill="#172f47" font-family="Helvetica Neue, Arial, sans-serif" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
+    <text x="80" y="30" font-weight="600" fill="#52677a" font-size="17" text-anchor="middle">Prepare</text>
+    <path d="M26 40H134" fill="none" stroke="#b1c0cf" stroke-width="1.3"/>
+    <text x="217.5" y="30" font-weight="600" fill="#52677a" font-size="17" text-anchor="middle">Entangle</text>
+    <path d="M150 40H285" fill="none" stroke="#b1c0cf" stroke-width="1.3"/>
+    <text x="379.5" y="30" font-weight="600" fill="#52677a" font-size="17" text-anchor="middle">Measure</text>
+    <path d="M305 40H454" fill="none" stroke="#b1c0cf" stroke-width="1.3"/>
+    <text x="36" y="91" font-weight="500" fill="#172f47" font-size="23" text-anchor="middle" font-family="Georgia, Times New Roman, serif">|0⟩</text>
+    <path d="M55 84H375" fill="none" stroke="#172f47" stroke-width="2"/>
+    <rect x="368" y="65" width="38" height="38" rx="5" fill="#e0f2ee" stroke="#007769" stroke-width="2"/>
+    <path d="M375 91a12 12 0 0 1 24 0 M387 91l8 -17" fill="none" stroke="#007769" stroke-width="2.2"/>
+    <circle cx="387" cy="91" r="2.4" fill="#007769" stroke="none" stroke-width="2"/>
+    <path d="M406 82h33 M406 86h33" fill="none" stroke="#007769" stroke-width="1.7"/>
+    <path d="M448 84l-9 -5v10z" fill="#007769"/>
+    <text x="36" y="162" font-weight="500" fill="#172f47" font-size="23" text-anchor="middle" font-family="Georgia, Times New Roman, serif">|0⟩</text>
+    <path d="M55 155H375" fill="none" stroke="#172f47" stroke-width="2"/>
+    <rect x="368" y="136" width="38" height="38" rx="5" fill="#e0f2ee" stroke="#007769" stroke-width="2"/>
+    <path d="M375 162a12 12 0 0 1 24 0 M387 162l8 -17" fill="none" stroke="#007769" stroke-width="2.2"/>
+    <circle cx="387" cy="162" r="2.4" fill="#007769" stroke="none" stroke-width="2"/>
+    <path d="M406 153h33 M406 157h33" fill="none" stroke="#007769" stroke-width="1.7"/>
+    <path d="M448 155l-9 -5v10z" fill="#007769"/>
+    <rect x="84" y="65" width="38" height="38" rx="6" fill="#2655ad" stroke="#2655ad" stroke-width="2"/>
+    <text x="103" y="91" font-weight="600" fill="white" font-size="21" text-anchor="middle">H</text>
+    <path d="M204 84 V155" fill="none" stroke="#2655ad" stroke-width="2.7"/>
+    <circle cx="204" cy="84" r="6" fill="#2655ad" stroke="none" stroke-width="2"/>
+    <circle cx="204" cy="155" r="14" fill="white" stroke="#2655ad" stroke-width="2.7"/>
+    <path d="M191 155h26 M204 142v26" fill="none" stroke="#2655ad" stroke-width="2.5"/>
+    <text x="247" y="71" font-weight="500" fill="#2655ad" font-size="18" text-anchor="middle">control</text>
+    <text x="246" y="183" font-weight="500" fill="#2655ad" font-size="18" text-anchor="middle">target</text>
+  </g>
+</svg>

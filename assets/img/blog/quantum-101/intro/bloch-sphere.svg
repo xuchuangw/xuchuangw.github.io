@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="373" viewBox="0 0 480 373" role="img" aria-labelledby="title desc">
+  <title id="title">The Bloch sphere</title>
+  <desc id="desc">The north and south poles represent zero and one. The plus and minus states lie at opposite ends of the x axis on the equator. The orange arrow points to a pure state in the northern hemisphere.</desc>
+  <rect width="480" height="373" rx="12" fill="#f6f9fc"/>
+  <g fill="#172f47" font-family="Helvetica Neue, Arial, sans-serif" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
+    <defs>
+      <radialGradient id="sky" cx="34%" cy="29%" r="75%">
+        <stop offset="0" stop-color="white"/>
+        <stop offset=".7" stop-color="#e1edfa"/>
+        <stop offset="1" stop-color="#c4d9f1"/>
+      </radialGradient>
+    </defs>
+    <circle cx="240" cy="186" r="141" fill="url(#sky)" stroke="#7494b6" stroke-width="1.5"/>
+    <path d="M99 186 A141 48.22 0 0 1 381 186" fill="none" stroke="#7897b5" stroke-width="1.6" stroke-dasharray="5 5"/>
+    <path d="M99 186 A141 48.22 0 0 0 381 186" fill="none" stroke="#6085a8" stroke-width="1.8"/>
+    <path d="M240 53.5 V318.5 M117.9 161.9 L362.1 210.1 M169.5 227.8 L310.5 144.2" fill="none" stroke="#6b829e" stroke-width="1.6"/>
+    <path d="M240 53.5 C307.43 66.8 362.1 136.93 362.1 210.1 C362.1 283.27 307.43 331.8 240 318.5" fill="none" stroke="#7d9abc" stroke-width="1.4"/>
+    <path d="M240 53.5 C172.57 40.2 117.9 88.73 117.9 161.9 C117.9 235.07 172.57 305.2 240 318.5" fill="none" stroke="#7d9abc" stroke-width="1.4" stroke-dasharray="4 5"/>
+    <path d="M326.35 109.36V203.05" fill="none" stroke="#b84b20" stroke-width="1.7" stroke-dasharray="4 4"/>
+    <path d="M240 186L322 113" fill="none" stroke="#b84b20" stroke-width="3.6"/>
+    <path d="M326.35 109.36l-16 5 9 10z" fill="#b84b20"/>
+    <circle cx="240" cy="186" r="4" fill="#172f47" stroke="none" stroke-width="2"/>
+    <circle cx="240" cy="53.5" r="6" fill="#2655ad" stroke="none" stroke-width="2"/>
+    <circle cx="240" cy="318.5" r="6" fill="#2655ad" stroke="none" stroke-width="2"/>
+    <circle cx="117.9" cy="161.9" r="6" fill="#007769" stroke="none" stroke-width="2"/>
+    <circle cx="362.1" cy="210.1" r="6" fill="#007769" stroke="none" stroke-width="2"/>
+    <circle cx="310.5" cy="144.2" r="4" fill="#52677a" stroke="none" stroke-width="2"/>
+    <text x="240" y="30" font-weight="600" fill="#2655ad" font-size="22" text-anchor="middle" font-family="Georgia, Times New Roman, serif">|0⟩   +z</text>
+    <text x="240" y="354" font-weight="600" fill="#2655ad" font-size="22" text-anchor="middle" font-family="Georgia, Times New Roman, serif">|1⟩   −z</text>
+    <text x="85" y="168" font-weight="600" fill="#007769" font-size="21" text-anchor="end" font-family="Georgia, Times New Roman, serif">−x   |−⟩</text>
+    <text x="391" y="217" font-weight="600" fill="#007769" font-size="21" text-anchor="start" font-family="Georgia, Times New Roman, serif">|+⟩   +x</text>
+    <text x="304" y="174" font-weight="500" fill="#52677a" font-size="18" text-anchor="middle">+y</text>
+    <path d="M335 104 L367 84 H385" fill="none" stroke="#b84b20" stroke-width="1.5"/>
+    <text x="409" y="90" font-weight="500" fill="#b84b20" font-size="23" text-anchor="middle" font-family="Georgia, Times New Roman, serif">|ψ⟩</text>
+  </g>
+</svg>
