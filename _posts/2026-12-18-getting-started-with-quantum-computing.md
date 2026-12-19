@@ -11,9 +11,12 @@ bibliography: quantum_computing_101.bib
 authors:
   - name: Xuchuang Wang
     url: "/"
-version: "1.4"
+version: "1.5"
 last_updated: 2026-12-19
 changelog:
+  - version: "1.5"
+    date: 2026-12-19
+    note: "Added Berkeley lecture notes on quantum algorithms for scientific computation."
   - version: "1.4"
     date: 2026-12-19
     note: "Added seven figures, Ryan O'Donnell's YouTube playlist, and links to the recordings for the CMU notes."
@@ -65,6 +68,8 @@ I'd spend one to two hours on each topic. Each topic has two or three equations.
 Several readings come from [Introduction to Quantum Information Science](https://qubit.guide/), the free online book by Artur Ekert, Timothy Hosgood, Alastair Kay, and Chiara Macchiavello. I've linked directly to the relevant sections.
 
 **For video lectures**, I'd follow Ryan O'Donnell's [Quantum Computation and Information at CMU on YouTube](https://www.youtube.com/playlist?list=PLm3J0oaFux3YL5qLskC6xQ24JpMwOAeJz). The [Fall 2018 course page](https://www.cs.cmu.edu/~odonnell/quantum18/) lists all the lectures in order. I've paired the notes and recordings below using CMU's lecture numbers.
+
+**For scientific computing**, I'd turn to UC Berkeley's [Quantum Algorithms for Scientific Computation](https://math.berkeley.edu/~linlin/qasc/). In the April 2026 notes by Lin Lin and Nathan Wiebe, [§§2.1–2.4](https://math.berkeley.edu/~linlin/qasc/live_notes_0429.pdf#page=25) review the notation, states, and circuits. After topics 7 and 8, I'd read [§§11.1–11.2](https://math.berkeley.edu/~linlin/qasc/live_notes_0429.pdf#page=181) to see how Grover's search generalizes to amplitude amplification, then [§16.3](https://math.berkeley.edu/~linlin/qasc/live_notes_0429.pdf#page=296) for the phase estimation circuit.
 
 ## From qubits to circuits
 
