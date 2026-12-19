@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="294" viewBox="0 0 520 294" role="img" aria-labelledby="title desc">
+  <title id="title">Quantum teleportation</title>
+  <desc id="desc">The first two gates prepare a Bell pair on A and B. Alice applies CNOT from Q to A and H on Q. The measurement of A controls X on B and the measurement of Q controls Z on B.</desc>
+  <rect width="520" height="294" rx="12" fill="#f6f9fc"/>
+  <g fill="#172f47" font-family="Helvetica Neue, Arial, sans-serif" text-anchor="middle" stroke-linejoin="round" stroke-linecap="round">
+    <text x="90.5" y="31" font-weight="600" fill="#52677a" font-size="17" text-anchor="middle">Bell pair</text>
+    <path d="M15 41H166" fill="none" stroke="#b1c0cf" stroke-width="1.3"/>
+    <text x="260" y="31" font-weight="600" fill="#52677a" font-size="17" text-anchor="middle">Alice measures</text>
+    <path d="M180 41H340" fill="none" stroke="#b1c0cf" stroke-width="1.3"/>
+    <text x="428.5" y="31" font-weight="600" fill="#52677a" font-size="17" text-anchor="middle">Bob corrects</text>
+    <path d="M354 41H503" fill="none" stroke="#b1c0cf" stroke-width="1.3"/>
+    <text x="19" y="84" font-weight="700" fill="#52677a" font-size="18" text-anchor="middle">Q</text>
+    <text x="53" y="85" font-weight="500" fill="#172f47" font-size="23" text-anchor="middle" font-family="Georgia, Times New Roman, serif">|ψ⟩</text>
+    <path d="M72 78H307" fill="none" stroke="#172f47" stroke-width="2"/>
+    <text x="19" y="159" font-weight="700" fill="#52677a" font-size="18" text-anchor="middle">A</text>
+    <text x="53" y="160" font-weight="500" fill="#172f47" font-size="23" text-anchor="middle" font-family="Georgia, Times New Roman, serif">|0⟩</text>
+    <path d="M72 153H307" fill="none" stroke="#172f47" stroke-width="2"/>
+    <text x="19" y="256" font-weight="700" fill="#52677a" font-size="18" text-anchor="middle">B</text>
+    <text x="53" y="257" font-weight="500" fill="#172f47" font-size="23" text-anchor="middle" font-family="Georgia, Times New Roman, serif">|0⟩</text>
+    <path d="M72 250H476" fill="none" stroke="#172f47" stroke-width="2"/>
+    <path d="M14 202H503" fill="none" stroke="#b1c0cf" stroke-width="1.5" stroke-dasharray="5 5"/>
+    <rect x="80" y="134" width="38" height="38" rx="6" fill="#2655ad" stroke="#2655ad" stroke-width="2"/>
+    <text x="99" y="160" font-weight="600" fill="white" font-size="21" text-anchor="middle">H</text>
+    <path d="M152 153 V250" fill="none" stroke="#2655ad" stroke-width="2.7"/>
+    <circle cx="152" cy="153" r="6" fill="#2655ad" stroke="none" stroke-width="2"/>
+    <circle cx="152" cy="250" r="14" fill="white" stroke="#2655ad" stroke-width="2.7"/>
+    <path d="M139 250h26 M152 237v26" fill="none" stroke="#2655ad" stroke-width="2.5"/>
+    <path d="M201 78 V153" fill="none" stroke="#2655ad" stroke-width="2.7"/>
+    <circle cx="201" cy="78" r="6" fill="#2655ad" stroke="none" stroke-width="2"/>
+    <circle cx="201" cy="153" r="14" fill="white" stroke="#2655ad" stroke-width="2.7"/>
+    <path d="M188 153h26 M201 140v26" fill="none" stroke="#2655ad" stroke-width="2.5"/>
+    <rect x="233" y="59" width="38" height="38" rx="6" fill="#2655ad" stroke="#2655ad" stroke-width="2"/>
+    <text x="252" y="85" font-weight="600" fill="white" font-size="21" text-anchor="middle">H</text>
+    <rect x="289" y="59" width="38" height="38" rx="5" fill="#e0f2ee" stroke="#007769" stroke-width="2"/>
+    <path d="M296 85a12 12 0 0 1 24 0 M308 85l8 -17" fill="none" stroke="#007769" stroke-width="2.2"/>
+    <circle cx="308" cy="85" r="2.4" fill="#007769" stroke="none" stroke-width="2"/>
+    <path d="M327 76H437V222 M327 80H433V222" fill="none" stroke="#007769" stroke-width="1.7"/>
+    <path d="M435 230l-6 -10h12z" fill="#007769"/>
+    <text x="346" y="68" font-weight="600" fill="#007769" font-size="21" text-anchor="middle" font-family="Georgia, Times New Roman, serif">a</text>
+    <rect x="416" y="231" width="38" height="38" rx="6" fill="#b84b20" stroke="#b84b20" stroke-width="2"/>
+    <text x="435" y="257" font-weight="600" fill="white" font-size="21" text-anchor="middle">Z</text>
+    <rect x="289" y="134" width="38" height="38" rx="5" fill="#e0f2ee" stroke="#007769" stroke-width="2"/>
+    <path d="M296 160a12 12 0 0 1 24 0 M308 160l8 -17" fill="none" stroke="#007769" stroke-width="2.2"/>
+    <circle cx="308" cy="160" r="2.4" fill="#007769" stroke="none" stroke-width="2"/>
+    <path d="M327 151H374V222 M327 155H370V222" fill="none" stroke="#007769" stroke-width="1.7"/>
+    <path d="M372 230l-6 -10h12z" fill="#007769"/>
+    <text x="346" y="143" font-weight="600" fill="#007769" font-size="21" text-anchor="middle" font-family="Georgia, Times New Roman, serif">b</text>
+    <rect x="353" y="231" width="38" height="38" rx="6" fill="#b84b20" stroke="#b84b20" stroke-width="2"/>
+    <text x="372" y="257" font-weight="600" fill="white" font-size="21" text-anchor="middle">X</text>
+    <text x="494" y="257" font-weight="500" fill="#b84b20" font-size="23" text-anchor="middle" font-family="Georgia, Times New Roman, serif">|ψ⟩</text>
+  </g>
+</svg>

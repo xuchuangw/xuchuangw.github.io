@@ -11,9 +11,12 @@ bibliography: quantum_computing_101.bib
 authors:
   - name: Xuchuang Wang
     url: "/"
-version: "1.3"
-last_updated: 2026-12-18
+version: "1.4"
+last_updated: 2026-12-19
 changelog:
+  - version: "1.4"
+    date: 2026-12-19
+    note: "Added seven figures, Ryan O'Donnell's YouTube playlist, and links to the recordings for the CMU notes."
   - version: "1.3"
     date: 2026-12-18
     note: "Expanded the equations and examples to show how each calculation leads to a measurable result."
@@ -61,7 +64,7 @@ I'd spend one to two hours on each topic. Each topic has two or three equations.
 
 Several readings come from [Introduction to Quantum Information Science](https://qubit.guide/), the free online book by Artur Ekert, Timothy Hosgood, Alastair Kay, and Chiara Macchiavello. I've linked directly to the relevant sections.
 
-For a computer science perspective, I'd pair the book with [Ryan O'Donnell's 2018 quantum computing course at Carnegie Mellon](https://www.cs.cmu.edu/~odonnell/quantum18/). The course page includes videos. The CMU links below go straight to the PDF notes, with lecture numbers from the original course.
+**For video lectures**, I'd follow Ryan O'Donnell's [Quantum Computation and Information at CMU on YouTube](https://www.youtube.com/playlist?list=PLm3J0oaFux3YL5qLskC6xQ24JpMwOAeJz). The [Fall 2018 course page](https://www.cs.cmu.edu/~odonnell/quantum18/) lists all the lectures in order. I've paired the notes and recordings below using CMU's lecture numbers.
 
 ## From qubits to circuits
 
@@ -89,11 +92,16 @@ $$
 
 If both amplitudes are $$1/\sqrt{2}$$, each outcome has probability one half. Changing the sign of the second amplitude leaves both probabilities unchanged. An ideal measurement that returns 0 leaves the qubit in $$\lvert0\rangle$$, so measuring it again immediately gives 0. To estimate the original probabilities, we need to repeat the preparation as well as the measurement.
 
+<figure class="l-body" style="width:100%;max-width:560px;margin:1.5rem auto;">
+  <img src="/assets/img/blog/quantum-101/intro/bloch-sphere.svg" alt="The Bloch sphere with zero and one at the poles, plus and minus on the equator, and a state vector above the equator." width="480" height="373" style="width:100%;height:auto;" />
+  <figcaption style="margin-top:.6rem;"><b>Figure 1. The Bloch sphere.</b> Each point on the surface represents a pure qubit state. The orange arrow points north of the equator, so 0 is more likely than 1 in the computational basis. Every point on the equator gives equal odds.</figcaption>
+</figure>
+
 **Start here.** The Quantum Atlas uses a sphere to picture [a qubit](https://quantumatlas.umd.edu/entry/qubit/) and connects that picture to physical systems such as atoms and photons.
 
 **Further reading.** Nielsen and Chuang §1.2 (p. 13) for the picture of a qubit, then §§2.2.1–2.2.3 (p. 80) for the rules connecting states, evolution, and measurement. [Quantum mechanics distilled](https://quantum.country/qm) gives a complementary account of those rules.
 
-[CMU Lecture 3](https://www.cs.cmu.edu/~odonnell/quantum18/lecture03.pdf) covers measuring a single qubit.
+CMU Lecture 3 covers measuring a single qubit. [Notes (PDF)](https://www.cs.cmu.edu/~odonnell/quantum18/lecture03.pdf) · [Watch on YouTube](https://www.youtube.com/watch?v=rAMaRs8zCkI)
 
 ### 2. Phase and interference
 
@@ -120,11 +128,16 @@ $$
 
 At a quarter turn, the cosine vanishes and both outcomes are equally likely again. Multiplying _both_ amplitudes by the same phase leaves the odds unchanged for every measurement. That's a **global phase**.
 
+<figure class="l-body" style="width:100%;max-width:560px;margin:1.5rem auto;">
+  <img src="/assets/img/blog/quantum-101/intro/interference.svg" alt="Two Hadamards in sequence give 0. Inserting a phase flip Z between them gives 1." width="480" height="230" style="width:100%;height:auto;" />
+  <figcaption style="margin-top:.6rem;"><b>Figure 2. Reading a circuit.</b> Follow each wire from left to right. The first H prepares the plus state. In the lower circuit, the Z gate changes it to the minus state. The second H turns the sign difference into opposite outcomes at the meters.</figcaption>
+</figure>
+
 **Start here.** [Single qubit interference](https://qubit.guide/2.4-single-qubit-interference.html) puts a phase shift between two Hadamard gates. Follow the circuit diagram to see how changing the phase changes the output probabilities.
 
 **Further reading.** Nielsen and Chuang §1.3.1 (p. 17) on single-qubit gates and §1.3.3 (p. 22) on measurement bases. The short discussion in §2.2.7 (p. 93) explains why multiplying _both_ amplitudes by the same phase leaves every measurement probability unchanged.
 
-[CMU Lecture 5.5](https://www.cs.cmu.edu/~odonnell/quantum18/lecture05.5.pdf) covers why global phase has no observable effect.
+CMU Lecture 5.5 covers why global phase has no observable effect. [Notes (PDF)](https://www.cs.cmu.edu/~odonnell/quantum18/lecture05.5.pdf) · [Watch on YouTube](https://www.youtube.com/watch?v=2ntBEd-bxKs)
 
 ### 3. Quantum circuits
 
@@ -153,17 +166,22 @@ $$
 
 The 00 term stays put and the 10 term becomes 11. If we now measure both qubits, they always agree. The circuit created that correlation without first measuring the control.
 
+<figure class="l-body" style="width:100%;max-width:560px;margin:1.5rem auto;">
+  <img src="/assets/img/blog/quantum-101/intro/bell-circuit.svg" alt="Two qubits start in zero. H acts on the first, which then controls a NOT gate on the second. Both are measured." width="480" height="202" style="width:100%;height:auto;" />
+  <figcaption style="margin-top:.6rem;"><b>Figure 3. Preparing a Bell pair.</b> The first H gives the control equal amplitudes. The filled dot marks the control of the CNOT gate, and the circled plus marks its target. The meters read 00 or 11 with equal probability.</figcaption>
+</figure>
+
 **Start here.** IBM's [Circuits](https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information/quantum-circuits/circuits) begins with familiar classical logic gates. Follow the wires from input to output before moving to the quantum diagrams.
 
 **Further reading.** Nielsen and Chuang §2.1.7 (p. 71) on tensor products and §1.3.4 (p. 22) on circuit diagrams. For a second pass, §§4.2–4.4 cover single-qubit operations, controlled gates, and measurement. [Quirk](https://algassert.com/quirk) is a browser simulator for visualizing small circuits.
 
-[CMU Lecture 10](https://www.cs.cmu.edu/~odonnell/quantum18/lecture10.pdf) covers the quantum circuit model.
+CMU Lecture 10 covers the quantum circuit model. [Notes (PDF)](https://www.cs.cmu.edu/~odonnell/quantum18/lecture10.pdf) · [Watch on YouTube](https://www.youtube.com/watch?v=eB0pnPkW8Ks)
 
 ## What entanglement makes possible
 
 ### 4. Entanglement
 
-Two qubits are **entangled** when their joint state cannot be prepared by choosing their individual states separately, even with shared randomness. Start with 00, apply H to the first qubit to make the plus state, then apply the CNOT from topic 3. The result is a **Bell pair**.
+Two qubits are **entangled** when their joint state cannot be prepared by choosing their individual states separately, even with shared randomness. Figure 3 shows how to prepare an entangled pair. Just before the meters, the two qubits form a **Bell pair**.
 
 $$
 \lvert\Phi^+\rangle
@@ -185,7 +203,7 @@ Expanding the two terms makes the 01 and 10 amplitudes cancel. To measure in thi
 
 **Further reading.** Nielsen and Chuang §1.3.6 (p. 25) for Bell states and §2.2.8 (p. 93) for composite systems. Return to §2.4.3 (p. 105) after topic 9 for the mathematical description of one half of the pair.
 
-[CMU Lecture 6](https://www.cs.cmu.edu/~odonnell/quantum18/lecture06.pdf) covers partial measurement and entanglement.
+CMU Lecture 6 covers partial measurement and entanglement. [Notes (PDF)](https://www.cs.cmu.edu/~odonnell/quantum18/lecture06.pdf) · [Watch on YouTube](https://www.youtube.com/watch?v=rlqXZy0Uonw)
 
 ### 5. Quantum teleportation
 
@@ -212,11 +230,16 @@ $$
 
 Read the gates from right to left. If Alice sends 10, only the sign of the second amplitude has changed, so Bob applies Z alone. If she sends 11, Bob applies X first and Z second. He needs the message to choose the correction, even though the message alone tells him nothing about the amplitudes. The protocol consumes the Bell pair and leaves Alice without a copy, consistent with the **no-cloning theorem**.
 
+<figure class="l-body" style="width:100%;max-width:560px;margin:1.5rem auto;">
+  <img src="/assets/img/blog/quantum-101/intro/teleportation.svg" alt="A and B share a Bell pair. Alice measures Q and A after CNOT and H. Her bit b controls Bob’s X and bit a controls Z." width="520" height="294" style="width:100%;height:auto;" />
+  <figcaption style="margin-top:.6rem;"><b>Figure 4. Teleportation.</b> The dashed line separates Alice’s two qubits from Bob’s. The double lines carry classical bits. The lower measurement controls X, and the upper one controls Z.</figcaption>
+</figure>
+
 **Start here.** The illustrated [Quantum Atlas guide to teleportation](https://quantumatlas.umd.edu/entry/teleportation/) tracks what travels between the two locations and what Alice and Bob must share in advance.
 
 **Further reading.** [How quantum teleportation works](https://quantum.country/teleportation), then Nielsen and Chuang §§1.3.5–1.3.7 (p. 24) for the connection between copying, Bell states, and teleportation. My post on [quantum networks](/blog/2026/quantum-networking/) looks at the cost of distributing that shared pair.
 
-[CMU Lecture 8](https://www.cs.cmu.edu/~odonnell/quantum18/lecture08.pdf) covers the no-cloning theorem and teleportation.
+CMU Lecture 8 covers the no-cloning theorem and teleportation. [Notes (PDF)](https://www.cs.cmu.edu/~odonnell/quantum18/lecture08.pdf) · [Watch on YouTube](https://www.youtube.com/watch?v=YM0-pgqxG6o)
 
 ## How quantum algorithms work
 
@@ -249,7 +272,7 @@ A result of 0 means the answers agree, and 1 means they differ. A classical algo
 
 **Further reading.** Nielsen and Chuang §§1.4.1–1.4.3 (p. 29), especially the circuit on p. 32 and the calculation that follows. For a broader account of what counts as a query, see IBM's [Fundamentals of quantum algorithms](https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms).
 
-[CMU Lecture 11](https://www.cs.cmu.edu/~odonnell/quantum18/lecture11.pdf) continues with a discussion of finding XOR patterns with quantum queries.
+CMU Lecture 11 continues with a discussion of finding XOR patterns with quantum queries. [Notes (PDF)](https://www.cs.cmu.edu/~odonnell/quantum18/lecture11.pdf) · [Watch on YouTube](https://www.youtube.com/watch?v=6TslH7ToFb8)
 
 ### 7. Grover's search algorithm
 
@@ -267,6 +290,11 @@ $$
 
 With four items, the oracle leaves three amplitudes at ½ and changes the marked one to −½. Their mean is ¼. The reflection sends the marked amplitude to 1 and the others to 0. One query suffices here.
 
+<figure class="l-body" style="width:100%;max-width:560px;margin:1.5rem auto;">
+  <img src="/assets/img/blog/quantum-101/intro/grover.svg" alt="The amplitude of 10 goes from one half to negative one half and then to one. All three other amplitudes end at zero." width="494" height="271" style="width:100%;height:auto;" />
+  <figcaption style="margin-top:.6rem;"><b>Figure 5. One round of Grover’s search.</b> The bars show signed amplitudes. The oracle flips the sign for 10. Reflecting all four amplitudes about the dashed mean concentrates the entire probability on 10.</figcaption>
+</figure>
+
 For larger searches, the number of repetitions matters. Each oracle call followed by diffusion rotates the state toward the marked item and can eventually carry it past the target. Picture the marked amplitude as the vertical component of a unit vector. Its starting height is $$1/\sqrt{N}$$, so its starting angle above the horizontal is $$\theta$$, the inverse sine of that height. Each round adds twice the starting angle. After $$k$$ rounds the success probability is
 
 $$
@@ -279,7 +307,7 @@ With four items, the starting angle is 30 degrees and one round brings it to 90 
 
 **Further reading.** [How the quantum search algorithm works](https://quantum.country/search), then Nielsen and Chuang §§6.1.1–6.1.2 (p. 248) for the oracle and procedure. The geometric picture in §6.1.3 (p. 252) explains why too many repetitions can reduce the chance of success.
 
-[CMU Lecture 18](https://www.cs.cmu.edu/~odonnell/quantum18/lecture18.pdf) covers Grover's algorithm.
+CMU Lecture 18 covers Grover's algorithm. [Notes (PDF)](https://www.cs.cmu.edu/~odonnell/quantum18/lecture18.pdf) · [Watch on YouTube](https://www.youtube.com/watch?v=F1p-_Y0xA5I)
 
 ### 8. Quantum phase estimation
 
@@ -306,11 +334,16 @@ $$
 
 For three controls, the bit string 010 represents the integer 2. Dividing by eight gives a quarter turn. In an ideal circuit, a phase exactly on this grid gives the corresponding integer with certainty. Other phases give a spread of outcomes concentrated near the true phase.
 
+<figure class="l-body" style="width:100%;max-width:560px;margin:1.5rem auto;">
+  <img src="/assets/img/blog/quantum-101/intro/phase-estimation.svg" alt="Three control qubits apply the fourth, second and first powers of U to an eigenstate. The inverse Fourier transform yields bits 010." width="520" height="329" style="width:100%;height:auto;" />
+  <figcaption style="margin-top:.6rem;"><b>Figure 6. Estimating a quarter turn.</b> The bottom qubit stays in its eigenstate. The inverse quantum Fourier transform (QFT) converts the phases on the upper three qubits into the bits 010, read from top to bottom.</figcaption>
+</figure>
+
 **Start here.** [Phase estimation](https://qubit.guide/10.8-phase-estimation.html) starts with just two possible phases, zero and half a turn. That first example connects the longer algorithm to the plus and minus states in topic 2.
 
 **Further reading.** Nielsen and Chuang §5.2 (p. 221) for the circuit, focusing first on phases with an exact, short binary expansion. Return to §5.1 (p. 217) for the Fourier transform. I'd leave the application to order-finding in §5.3.1 (p. 226) for a second pass.
 
-[CMU Lecture 14](https://www.cs.cmu.edu/~odonnell/quantum18/lecture14.pdf) covers background on the Fourier transform used in phase estimation.
+CMU Lecture 14 covers background on the Fourier transform used in phase estimation. [Notes (PDF)](https://www.cs.cmu.edu/~odonnell/quantum18/lecture14.pdf) · [Watch on YouTube](https://www.youtube.com/watch?v=iXs6LNdQRjg)
 
 ## When the hardware is imperfect
 
@@ -343,7 +376,7 @@ With full coherence, we always get 0. When $$c$$ falls to one half, the probabil
 
 **Further reading.** Nielsen and Chuang §2.4.1 (p. 99) for mixtures and §8.3.3 (p. 376) for random bit and phase flips. Compare §8.3.5 (p. 380) on amplitude damping, which can change the computational-basis probabilities as well.
 
-[CMU Lecture 21](https://www.cs.cmu.edu/~odonnell/quantum18/lecture21.pdf) covers mixed states and density matrices.
+CMU Lecture 21 covers mixed states and density matrices. [Notes (PDF)](https://www.cs.cmu.edu/~odonnell/quantum18/lecture21.pdf) · [Watch on YouTube](https://www.youtube.com/watch?v=JQOE4ZPZdRY)
 
 ### 10. Quantum error correction
 
@@ -364,6 +397,11 @@ Measuring all three qubits would destroy the superposition. Instead, two **parit
 $$
 s=(b_1\oplus b_2,\;b_2\oplus b_3).
 $$
+
+<figure class="l-body" style="width:100%;max-width:560px;margin:1.5rem auto;">
+  <img src="/assets/img/blog/quantum-101/intro/parity-checks.svg" alt="Two auxiliary qubits start at zero. The first records the parity of data qubits one and two, the second of two and three. Only the auxiliaries are measured." width="480" height="358" style="width:100%;height:auto;" />
+  <figcaption style="margin-top:.6rem;"><b>Figure 7. Extracting the error syndrome.</b> Each auxiliary qubit flips once for each 1 in its pair. Two flips cancel, so each meter reports whether the neighbors disagree. The three data qubits remain unmeasured.</figcaption>
+</figure>
 
 A 1 means the neighbors disagree. Both 010 and 101 give the same syndrome, 11. Measuring only the parities preserves the superposition because the checks cannot distinguish those two strings. Assuming at most one bit flipped, we can read all four syndromes directly.
 
